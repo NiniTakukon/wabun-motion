@@ -28,6 +28,14 @@ The demo uses AI-generated sound effects. The PDF shows the design and examples,
 
 ## Quick start
 
+Use the skills CLI for an interactive install and choose your agent when prompted. It installs the skill, not the Python or Node.js dependencies below or After Effects.
+
+```sh
+npx skills add NiniTakukon/wabun-motion --skill wabun-motion
+```
+
+Use the Release ZIP above to pin the 3.1.2 preview, install offline, or run the sample below.
+
 1. Download and extract the preview ZIP. Run the bundled installer or copy its `wabun-motion/` directory into your agent's skills directory. Codex uses `~/.agents/skills/` or the project's `.agents/skills/`.
 2. Python 3.10+ is enough for glyph lookup. Full previews need additional dependencies including NumPy, fontTools, skia-python, and Shapely 2+. The KAGE workflow requires Node.js 18+. Once dependencies are installed, the bundled glyph data and engines can run offline.
 3. From the extracted directory, check the data and run the bundled sample:
