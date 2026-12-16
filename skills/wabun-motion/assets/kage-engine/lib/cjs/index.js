@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.KShotai = exports.Buhin = exports.Polygons = exports.default = exports.Kage = void 0;
+var kage_ts_1 = require("./kage.js");
+Object.defineProperty(exports, "Kage", { enumerable: true, get: function () { return kage_ts_1.Kage; } });
+Object.defineProperty(exports, "default", { enumerable: true, get: function () { return kage_ts_1.Kage; } });
+var polygons_ts_1 = require("./polygons.js");
+Object.defineProperty(exports, "Polygons", { enumerable: true, get: function () { return polygons_ts_1.Polygons; } });
+var buhin_ts_1 = require("./buhin.js");
+Object.defineProperty(exports, "Buhin", { enumerable: true, get: function () { return buhin_ts_1.Buhin; } });
+var index_ts_1 = require("./font/index.js");
+Object.defineProperty(exports, "KShotai", { enumerable: true, get: function () { return index_ts_1.KShotai; } });

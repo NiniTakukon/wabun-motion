@@ -1,0 +1,52 @@
+{
+  "name": "@kurgm/kage-engine",
+  "version": "0.7.0",
+  "description": "An engine that generates glyph image file from KAGE data",
+  "directories": {
+    "doc": "docs"
+  },
+  "type": "commonjs",
+  "files": [
+    "lib",
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run build:lib && npm run build:dist",
+    "build:lib": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsconfig-to-dual-package tsconfig.esm.json tsconfig.cjs.json",
+    "build:dist": "mkdir -p dist && rollup -c",
+    "build:doc": "typedoc",
+    "clean": "rm -r lib dist",
+    "lint": "eslint 'src/**/*.ts' 'test/**/*.ts'",
+    "test": "node --test",
+    "typecheck": "tsc --build --noEmit",
+    "version": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurgm/kage-engine.git"
+  },
+  "author": "",
+  "license": "GPL-3.0",
+  "bugs": {
+    "url": "https://github.com/kurgm/kage-engine/issues"
+  },
+  "homepage": "https://github.com/kurgm/kage-engine#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@release-it/bumper": "^8.0.0",
+    "@release-it/keep-a-changelog": "^8.0.0",
+    "@rollup/plugin-terser": "^1.0.0",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/node": "^26.2.0",
+    "eslint": "^10.8.1",
+    "release-it": "^21.0.2",
+    "rollup": "^4.62.4",
+    "tsconfig-to-dual-package": "^1.2.0",
+    "tslib": "^2.8.1",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.12.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.66.0"
+  }
+}

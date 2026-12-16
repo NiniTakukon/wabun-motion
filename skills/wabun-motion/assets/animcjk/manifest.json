@@ -1,0 +1,30 @@
+{
+  "project": "AnimCJK",
+  "upstream": "https://github.com/parsimonhi/animCJK",
+  "commit": "5bcfadee2ecdea8f87bea22fef6985017b116191",
+  "fetched": "2026-12-16",
+  "format": "JSON Lines (one character record per line; viewBox 1024, upstream baseline Y=900)",
+  "files": {
+    "graphicsJa.txt": {
+      "records": 7368,
+      "bytes": 23294938,
+      "sha256": "60d53220b3b09935c912a8cf1b7d3ba256af0803b7b0abb3b1bb1ba5f1c3e795",
+      "git_blob_sha1": "33c47e63fcf1fcc899c2aa0be57473a3989f3bab"
+    },
+    "graphicsJaKana.txt": {
+      "records": 187,
+      "bytes": 207292,
+      "sha256": "75bebed86fe1e69198406738927c79f2c39655c8f3a4e533559ed358add5a7eb",
+      "git_blob_sha1": "00c730996f378aa6ea3d10d71e6410ffcc4d0d0b"
+    }
+  },
+  "total_records": 7555,
+  "drawable_records": 7554,
+  "empty_records": [
+    "U+3000"
+  ],
+  "license": {
+    "graphicsJa.txt": "Arphic Public License. Retain licenses/ANIMCJK_LICENSE.txt and licenses/APL-english-ARPHICPL.TXT.",
+    "graphicsJaKana.txt": "Follow upstream AnimCJK terms. Retain licenses/ANIMCJK_LICENSE.txt, licenses/APL-english-ARPHICPL.TXT and licenses/LGPL-3.0.txt."
+  }
+}

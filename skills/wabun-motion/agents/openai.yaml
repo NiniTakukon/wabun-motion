@@ -1,0 +1,4 @@
+interface:
+  display_name: "和文モーション"
+  short_description: "日文歌词 MV 与动态艺术字幕，内置 AnimCJK 日文全库，支持本地字体笔画迁移与接缝检查"
+  default_prompt: "使用 $wabun-motion，结合音乐和画面设计日文歌词演出，按真实笔画制作可编辑动画并逐帧检查交接。"
