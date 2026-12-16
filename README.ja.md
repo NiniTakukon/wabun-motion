@@ -28,6 +28,14 @@
 
 ## クイックスタート
 
+skills CLI で対話形式のインストールを開始し、使用するエージェントを選択します。Python や Node.js の依存関係、および After Effects は別途用意してください。
+
+```sh
+npx skills add NiniTakukon/wabun-motion --skill wabun-motion
+```
+
+3.1.2 プレビュー版を固定して使う場合、オフラインで導入する場合、または下記のサンプルを試す場合は、上記の Release ZIP を使用してください。
+
 1. プレビュー版の ZIP をダウンロードして展開します。同梱のインストーラーを実行するか、`wabun-motion/` を利用するエージェントの Skill ディレクトリにコピーします。Codex では `~/.agents/skills/` またはプロジェクト内の `.agents/skills/` を使用します。
 2. 字形の検索には Python 3.10 以上が必要です。プレビュー機能を使うには NumPy、fontTools、skia-python、Shapely 2 以上など、KAGE を使うには Node.js 18 以上を用意してください。依存関係をインストールしたあとは、同梱の字形データとエンジンをオフラインで使用できます。
 3. 展開先のルートディレクトリでデータを検証し、同梱のサンプルを実行します。
