@@ -28,6 +28,14 @@
 
 ## 快速试跑
 
+优先用 skills CLI 安装；命令会引导你选择 Agent。它只安装 Skill，不会替你安装下文的 Python/Node 依赖或 After Effects。
+
+```sh
+npx skills add NiniTakukon/wabun-motion --skill wabun-motion
+```
+
+如果你想固定在 3.1.2 预览版、离线安装，或直接运行下文样例，请使用上面的 Release ZIP。
+
 1. 下载并解压上面的预览 ZIP。按需运行内附安装脚本，或复制其中的 `wabun-motion/` 到 Agent 的技能目录。Codex 使用 `~/.agents/skills/` 或项目里的 `.agents/skills/`。
 2. Python 3.10+ 即可查字。完整预览需额外安装 NumPy、fontTools、skia-python、Shapely 2+ 等依赖；KAGE 分支需要 Node 18+。装好依赖后，本地字库和引擎可离线使用。
 3. 在解压根目录先验表，再运行安装包自带样例：
