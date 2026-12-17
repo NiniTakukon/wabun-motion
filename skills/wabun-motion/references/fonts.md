@@ -10,6 +10,8 @@
 
 ## 字体清点
 
+整曲先按用途检查实际需要的字符，连同假名、标点、注音和外文一起试排。区分「字体缺字」与「字形存在但没有 `recipe`」。前者按[字体搭配与动效](faces.md)选相容的补字。后者保留字体轮廓，按任务需要补映射或采用允许的结构动作。`transfer` 提供参考笔顺与中线，不能自动补齐目标轮廓或映射。
+
 ```bash
 python -B "$S/scripts/fonts.py" "真実" ./scan.csv ./fonts
 python -B "$S/scripts/fonts.py" "真実" ./nodes.txt ./fonts --nodes
