@@ -4,11 +4,11 @@
 
 **让每一笔都能独立上场。** 一个面向日文歌词 MV、PV 和片头标题的 Agent Skill：从读歌词、找重拍、排分镜，到拆解笔画、编译矢量、检查接缝，再到输出 After Effects 可编辑形状图层的构建脚本。
 
-[下载 3.1.2 预览版](../../releases/download/v3.1.2-preview/wabun-motion-3.1.2-universal-licensed.zip) · [观看演示](../../releases/download/v3.1.2-preview/wabun-motion-demo.mp4) · [查看图文介绍 PDF](../../releases/download/v3.1.2-preview/wabun-motion-overview.pdf)
+[下载 3.1.3 预览版](../../releases/download/v3.1.3-preview/wabun-motion-3.1.3-universal-licensed.zip) · [观看演示](../../releases/download/v3.1.2-preview/wabun-motion-demo.mp4) · [查看图文介绍 PDF](../../releases/download/v3.1.2-preview/wabun-motion-overview.pdf)
 
 ![独立撇捺交叉成叉的演示画面](docs/images/stroke-cross.jpg)
 
-演示使用 AI 生成音效。PDF 用于查看设计与案例；其中的版本和安装路径是旧版，安装以 3.1.2 安装包内的 README 为准。完整对应源码也在这份 ZIP 中；GitHub 自动生成的「Source code」压缩包不是安装包。
+演示使用 AI 生成音效。PDF 用于查看设计与案例；其中的版本和安装路径是旧版，安装以 3.1.3 安装包内的 README 为准。完整对应源码也在这份 ZIP 中；GitHub 自动生成的「Source code」压缩包不是安装包。
 
 ## 它能做什么
 

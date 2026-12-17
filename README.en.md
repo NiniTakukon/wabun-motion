@@ -4,11 +4,11 @@
 
 **Animate each stroke on its own.** Wabun Motion is an Agent Skill for Japanese lyric videos, promotional videos, and title sequences. It helps you map lyrics to beats, storyboard a sequence, break glyphs into strokes, build vector outlines, check joins, and generate a JSX script that builds editable shape layers in desktop Adobe After Effects.
 
-[Download the 3.1.2 preview](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-3.1.2-universal-licensed.zip) · [Watch the demo](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-demo.mp4) · [View the illustrated overview (Chinese PDF)](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-overview.pdf)
+[Download the 3.1.3 preview](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.3-preview/wabun-motion-3.1.3-universal-licensed.zip) · [Watch the demo](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-demo.mp4) · [View the illustrated overview (Chinese PDF)](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-overview.pdf)
 
 ![Two independent diagonal strokes cross in the demo](docs/images/stroke-cross.jpg)
 
-The demo uses AI-generated sound effects. The PDF shows the design and examples, but its version number and installation paths are from an earlier release. Use the README inside the 3.1.2 ZIP for installation. That ZIP also contains the complete corresponding source code; GitHub's automatically generated “Source code” archives are not the install package.
+The demo uses AI-generated sound effects. The PDF shows the design and examples, but its version number and installation paths are from an earlier release. Use the README inside the 3.1.3 ZIP for installation. That ZIP also contains the complete corresponding source code; GitHub's automatically generated “Source code” archives are not the install package.
 
 ## What it does
 

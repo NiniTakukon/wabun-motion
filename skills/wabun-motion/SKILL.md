@@ -4,7 +4,7 @@ description: 和文モーション（wabun-motion）：为日文歌词 MV、PV�
 license: GPL-3.0-only
 metadata:
   display_name: "和文モーション"
-  version: "3.1.2-universal"
+  version: "3.1.3-universal"
 ---
 
 # 和文モーション（`wabun-motion`）

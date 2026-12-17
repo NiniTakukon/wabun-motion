@@ -4,11 +4,11 @@
 
 **文字の一画一画を、独立して動かす。** Wabun Motion は、日本語歌詞の MV や PV、タイトル映像を制作するための Agent Skill です。歌詞とビートの対応付け、絵コンテ、字形の画ごとの分解、ベクター輪郭の生成、接合部の確認を経て、デスクトップ版 Adobe After Effects で編集できるシェイプレイヤーを作成する JSX スクリプトを出力します。
 
-[3.1.2 プレビュー版をダウンロード](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-3.1.2-universal-licensed.zip) · [デモを見る](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-demo.mp4) · [図解資料を見る（中国語 PDF）](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-overview.pdf)
+[3.1.3 プレビュー版をダウンロード](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.3-preview/wabun-motion-3.1.3-universal-licensed.zip) · [デモを見る](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-demo.mp4) · [図解資料を見る（中国語 PDF）](https://github.com/NiniTakukon/wabun-motion/releases/download/v3.1.2-preview/wabun-motion-overview.pdf)
 
 ![独立した左右の払いが画面上で交差するデモ](docs/images/stroke-cross.jpg)
 
-デモには AI で生成した効果音を使用しています。PDF では設計や作例を紹介していますが、バージョン表記とインストール先は旧版のものです。導入には 3.1.2 の ZIP に同梱された README を参照してください。対応するソースコード一式もこの ZIP に含まれています。GitHub が自動生成する「Source code」アーカイブはインストール用ではありません。
+デモには AI で生成した効果音を使用しています。PDF では設計や作例を紹介していますが、バージョン表記とインストール先は旧版のものです。導入には 3.1.3 の ZIP に同梱された README を参照してください。対応するソースコード一式もこの ZIP に含まれています。GitHub が自動生成する「Source code」アーカイブはインストール用ではありません。
 
 ## できること
 
