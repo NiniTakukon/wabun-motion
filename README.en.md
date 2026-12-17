@@ -17,6 +17,8 @@ The demo uses AI-generated sound effects. The PDF shows the design and examples,
 - **Keep the look of the original font.** Local fonts can be split automatically into connected ink regions. Recovering individual strokes where they intersect requires a mapping for that specific font and character. A connected region is not necessarily a stroke.
 - **Check a preview before opening After Effects.** Generate a local Skia preview, a geometry report, and `Build.jsx`. The report and ink comparison can flag unwanted contact, out-of-bounds geometry, and missing ink, but they don't replace watching the finished animation.
 
+**Type choices across a song.** Give the main lyrics a recognizable style. Vary spacing, composition and timing from line to line. Use other typefaces when they help distinguish singers, clarify small annotations or mark a dramatic turn. There is no fixed limit on the number of typefaces. Keep the lettering consistent within a word even when another source makes one character easier to animate.
+
 ## Four examples from the demo
 
 | Example | What to look for |
