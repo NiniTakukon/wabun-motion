@@ -53,12 +53,12 @@ def inventory(files,text,out):
                     f.close()
             except Exception as e:w.writerow([p,'ERROR',str(e)])
 
-def source(file,c,index=0,axes=None):
+def source(file,c,index=0,axes=None,localized=False):
     from letter import get,points
-    f=open_face(file,index,axes)
+    f=open_face(file,index,None if localized else axes)
     name=f.getBestCmap().get(ord(c))
     if not name:raise ValueError('Missing glyph '+c)
-    gs=f.getGlyphSet()
+    gs=f.getGlyphSet(location=axes if localized else None)
     scale=420/f['head'].unitsPerEm
     pen=SVGPathPen(gs)
     gs[name].draw(TransformPen(pen,(scale,0,0,-scale,0,380)))
@@ -156,18 +156,24 @@ def rebuild(points_data,recipe):
         result.append(points(q))
     return result
 
-def raster(paths,size=1680):
+def raster(paths,size=1680,*,antialias=True):
     sf=sk.Surface(size,size);c=sf.getCanvas();c.clear(0);c.scale(size/420,size/420)
-    for p in paths:c.drawPath(p,sk.Paint(Color=sk.ColorWHITE,AntiAlias=True))
+    for p in paths:c.drawPath(p,sk.Paint(Color=sk.ColorWHITE,AntiAlias=antialias))
     return np.asarray(sf.makeImageSnapshot())[:,:,3].copy()
 
-def extract(g,root):
+def ink_metrics(expected,actual):
+    total=int((expected|actual).sum())
+    return dict(missing=int((expected&~actual).sum()),extra=int((~expected&actual).sum()),
+                iou=float((expected&actual).sum()/total) if total else 0.0)
+
+def extract(g,root,strict_reference=False,whole=False):
     file=resolve_font(g,root)
-    f,name,raw,groups=source(file,g['char'],g.get('index',0),g.get('axes'))
+    f,name,raw,groups=source(file,g['char'],g.get('index',0),g.get('axes'),localized=strict_reference and not g.get('recipe'))
     digest=hashlib.sha256(file.read_bytes()).hexdigest()
     if g.get('sha256',digest)!=digest:raise ValueError('Font has changed. Remap the anchors.')
-    meta=dict(char=g['char'],font=f['name'].getBestFullName(),glyph=name,sha256=digest,components=len(groups))
+    meta=dict(char=g['char'],font=f['name'].getBestFullName(),glyph=name,sha256=digest,components=len(groups),outline_source=str(g['file']))
     old=raster([raw])>127
+    geometry_only=whole and not g.get('recipe')
     if g.get('recipe'):
         meta['source_components']=len(groups)
         groups=rebuild(nodes(f,name),g['recipe'])
@@ -192,11 +198,30 @@ def extract(g,root):
                 cover=sk.Op(expanded,raw,sk.PathOp.kIntersect_PathOp)
                 adjusted.append(points(cover))
             groups=adjusted
+    elif whole:
+        from letter import points
+        # AE uses even-odd fill. Normalize overlapping contours when winding
+        # differs, and compare geometric coverage without AA edge sampling.
+        geometric_old=raster([raw],antialias=False)>127
+        choices = [[points(raw)], [[loop for group in groups for loop in group]]]
+        viable = [candidate for candidate in choices if all(candidate)]
+        def fidelity(candidate):
+            mask=raster([path(candidate[0])],antialias=False)>127
+            return ink_metrics(geometric_old,mask)['iou']
+        if viable:
+            groups = max(viable, key=fidelity)
+        meta.update(kind='whole', components=len(groups))
     else:meta['kind']='structure'
     f.close()
     if not all(groups):raise ValueError("Empty region")
-    new=raster(list(map(path,groups)))>127
-    meta.update(missing=int((old&~new).sum()),extra=int((~old&new).sum()),iou=float((old&new).sum()/(old|new).sum()))
+    paths=list(map(path,groups))
+    edge_metrics=ink_metrics(old,raster(paths)>127)
+    if geometry_only:
+        meta.update(ink_metrics(geometric_old,raster(paths,antialias=False)>127))
+        meta.update(iou_sampling='binary_geometry',edge_iou=edge_metrics['iou'],
+                    edge_missing=edge_metrics['missing'],edge_extra=edge_metrics['extra'])
+    else:
+        meta.update(edge_metrics)
     if meta['iou']<g.get('min_iou',.997):raise ValueError(str(meta))
     meta['curves']=groups
     ref=g.get('transfer')
@@ -205,7 +230,7 @@ def extract(g,root):
     svg_char=g.get('svg_char')
     if ref is not None:
         if not g.get('recipe'):raise ValueError("Provide reconstructed contours first")
-        resolved=svgref.resolve_reference(g['char'],ref,root,svg_char=svg_char,require_medians=True)
+        resolved=svgref.resolve_reference(g['char'],ref,root,svg_char=svg_char,require_medians=True,allow_fallback=not strict_reference)
         from transfer import attach
         attach(meta,resolved,g.get('map'))
     elif g.get('recipe') and g.get('transfer') is not False and g.get('autotransfer',True):
@@ -233,3 +258,5 @@ def main():
                     if on[i]:print(i,round(x,2),round(y,2),file=out)
                 f.close()
 if __name__=='__main__':main()
+
+

@@ -518,6 +518,43 @@ def _emit_json(report):
         sys.stdout.write(payload)
 
 
+def check_ja_index(node):
+    from collections import Counter
+    from glyph_source import BUILTIN, closure, index, run_kage
+    status = {"ok": False, "present": BUILTIN.is_file()}
+    try:
+        library = index(BUILTIN)
+        glyphs = library["glyphs"]
+        counts = {
+            style: dict(Counter(g.get("styles", {}).get(style, {}).get("status", "outline_only")
+                                for g in glyphs.values() if g.get("locale") == "ja"))
+            for style in ("mincho", "gothic")
+        }
+        actual = _sha256_file(BUILTIN)
+        source_manifest = BUILTIN.with_name("ja-sources.json")
+        expected = None
+        if source_manifest.is_file():
+            import json
+            expected = json.loads(source_manifest.read_text(encoding="utf-8"))["index_sha256"]
+        status.update(version=library["version"], sha256=actual, bytes=BUILTIN.stat().st_size,
+                      records=len(library["db"]), indexed_chars=len(glyphs), coverage=counts)
+        if expected is not None and expected != actual:
+            raise ValueError("Japanese KAGE index SHA-256 differs from its source manifest")
+        if not node.get("kage_engine_ok"):
+            raise ValueError("Node/KAGE engine is unavailable for the smoke test")
+        entry = glyphs["真"]
+        record = closure(library["db"], entry["id"])
+        jobs = [dict(id=entry["id"], face=style, groups=entry["styles"][style]["groups"])
+                for style in ("mincho", "gothic")]
+        checks = run_kage(record, jobs)
+        if not all(len(result.get("shapes", [])) == 10 and all(result["shapes"]) for result in checks):
+            raise ValueError("The two default forms of 真 must each produce ten inked strokes")
+        status.update(ok=True, smoke="真: 10 Mincho / 10 Gothic")
+    except (ValueError, KeyError, OSError) as exc:
+        status["error"] = str(exc)
+    return status
+
+
 def main():
     _safe_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -534,7 +571,8 @@ def main():
     skill_root = Path(__file__).resolve().parent.parent
     py = check_python()
     assets = check_bundled_assets(skill_root)
-    node = check_node(skill_root, cwd)
+    node = check_node(skill_root, cwd) if args.mode != "lookup" else {"skipped": True}
+    ja = check_ja_index(node) if args.mode in ("default", "kage", "all") else {"skipped": True}
     ffmpeg = check_ffmpeg()
 
     modes = {
@@ -557,9 +595,9 @@ def main():
     elif args.mode in ("transfer", "inkcheck"):
         ready = modes["local_font_transfer_and_inkcheck"]
     elif args.mode == "kage":
-        ready = modes["kage_engine"]
+        ready = modes["kage_engine"] and ja["ok"]
     elif args.mode == "all":
-        ready = all(value for key, value in modes.items() if key != "design_and_review")
+        ready = ja["ok"] and all(value for key, value in modes.items() if key != "design_and_review")
     else:
         ready = modes["animcjk_japanese_offline"]
 
@@ -574,6 +612,7 @@ def main():
         "python": py,
         "assets": assets,
         "node": node,
+        "japanese_kage": ja,
         "ffmpeg": ffmpeg,
         "modes": modes,
         "guidance": guidance,
@@ -616,7 +655,12 @@ def main():
             print(f"Bundled KAGE   : OK ({bundled_kage['name']} {bundled_kage['version']}, CJS {bundled_kage['entry']})")
         else:
             print(f"Bundled KAGE   : FAILED ({bundled_kage.get('error') or 'missing'})")
-        if node.get("found"):
+        if not ja.get("skipped"):
+            print("Japanese KAGE  :", ja.get("version","unavailable"), ja.get("sha256",""))
+            print("  -", ja.get("smoke",ja.get("error")), ja.get("coverage",{}))
+        if node.get("skipped"):
+            print("Node           : skipped in lookup mode")
+        elif node.get("found"):
             version_status = "OK" if node.get("version_ok") else "TOO OLD, requires >=18"
             if node.get("kage_engine_ok"):
                 kage_status = node["kage_engine"]

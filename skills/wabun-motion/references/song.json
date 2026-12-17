@@ -1,0 +1,36 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "total_frames": 120,
+  "acts": [
+    {
+      "id": 1,
+      "name": "Act_01",
+      "start_f": 0,
+      "end_f": 60
+    },
+    {
+      "id": 2,
+      "name": "Act_02",
+      "start_f": 60,
+      "end_f": 120
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "act": 1,
+      "start_f": 0,
+      "end_f": 60,
+      "plan": "song-radicals.json"
+    },
+    {
+      "index": 2,
+      "act": 2,
+      "start_f": 60,
+      "end_f": 120,
+      "plan": "song-radicals.json"
+    }
+  ]
+}

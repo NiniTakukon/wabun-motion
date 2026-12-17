@@ -1,5 +1,7 @@
 # 逐笔工具与 AE 交付
 
+使用 KAGE 日文离线索引时，从 [计划字段和样例](typography.md) 开始。预检先报告逐字字源，判定通过后再编译。
+
 命令在**项目工作目录**运行，把 `$S` 设为本技能根目录（即 `SKILL.md` 所在目录，随不同 Agent 可能是 `~/.gemini/config/skills/wabun-motion`、`~/.agents/skills/wabun-motion`、`~/.claude/skills/wabun-motion`、`~/.codex/skills/wabun-motion`、`~/.cursor/skills/wabun-motion` 或项目内 `.agents/skills/wabun-motion`）。所有输入按数据读取，优先使用项目现有环境和可信本地文件。不要在技能目录生成项目文件。
 
 ## 环境、依赖与内置资产
@@ -52,7 +54,7 @@ python3 -B "$S/scripts/animcjk.py" --verify
 - `db` 指向 KAGE JSON 映射。`glyphs` 按阅读顺序排列。每项有 `char`、独立核对的 `count`、`box` `[左,上,宽,高]`。`box` 对应源字面，墨迹未必贴边。KAGE 可加 `id`、`font`、`edit`、`groups`。`font` 对应当前引擎数值参数。`edit` 以从 1 开始的原始段号为键，给出该段全部坐标，在合并之前生效。复杂选项记录直接编辑数据副本。`groups` 是二维数组，例如月使用 `[[1],[2,3],[4],[5]]`。须完整且无重复地覆盖各原段。
 - 使用 AnimCJK 时，在 glyph 条目写 `"animcjk": true` 或 `"svg": "animcjk"`，省略该字的 KAGE 参数。显式存在并指向本地 SVG 的 `svg` 路径仍优先读取，因此可以用文件覆盖内置版本。缺失的本地 SVG 路径会按 `char` 回退到内置全库。本地 SVG 支持标准原点为零的正方形 `viewBox` 和 `z数字d数字` 形式的实体路径，变换应先展开。复合轮廓按偶奇填充。没有 KAGE 条目时可省略 `db` 和 Node。`replace` 可按合并后的笔号覆盖经人工修形的闭合 SVG 路径 `d`，坐标沿用来源字面。
 - 若 `segments.json` 提示字形回退，核对 `requested_source` 和 `actual_source`。直接用 SVG 绘制时，将实际轮廓与相邻字并排复查。仅用于字体笔顺迁移时，核对参考的笔画归属，成片仍使用目标字体轮廓。详见[字体搭配与动效](faces.md)。
-- `strokes` 以从 1 开始的合并后笔号为键。可设 `name`、`pivot` `[画面绝对x,y]`、`color` `[r,g,b]` 各 0–1、`curve`（`out`、`in`、`linear`、`smooth`、`hold`）、`end`（排除该帧）。`keys` 的每项为 `[帧,水平位移,垂直位移,横向倍率,纵向倍率,旋转角度,不透明度百分比]`。首键前不显示，末键后保持。未设置的笔默认静止。此工具按帧计算轮廓并写入路径关键帧，避免 AE 默认插值改变离散采样点，编辑时可改参数重新生成。
+- `strokes` 以从 1 开始的合并后笔号为键。可设 `name`、`pivot` `[画面绝对x,y]`、`color` `[r,g,b]` 各 0–1、`curve`（`out`、`in`、`linear`、`smooth`、`hold`）、`end`（排除该帧）。`keys` 的每项为 `[帧,水平位移,垂直位移,横向倍率,纵向倍率,旋转角度,不透明度百分比]`。首键前不显示，末键后保持。未设置的笔默认静止。工具按帧计算轮廓。轮廓恒定时写一次路径，其余图层以路径键保留采样点。
 - `checks` 的 `pair` 是两笔 ID 数组，ID 格式为“字序.笔序”，从 1 开始。`min` 和 `max` 为轮廓间距像素阈值。`inside` 用 `stroke` 和 `point` 指定固定画面点。`joins` 用 `tip`、`body`、`vertex`、可选 `loop`，检查活动笔的指定顶点是否藏在承接笔内，顶点和子路径从 0 开始。`margin` 为向内余量。以上各项均可设 `range` `[起帧,出帧]`，缺省只查 `settle`。先核对实际控制点编号。复杂笔端需要多点和画面检查。
 - `check.json` 根据贝塞尔近似采样，提示自交、越界、读字帧缺笔、仅在运动时发生的接触与指定约束失败。它不判断字形正误、可读性、书法质量及底图遮挡。结尾刻意移出画面的相对运动也可能触发 `cropped` 提示，应结合退出帧确认。运动与定格都相接时还要检查连通面积和穿出情况。
 
@@ -78,6 +80,14 @@ python -B "$S/scripts/inkcheck.py" ./plan.json ./shot-v3/AE.png
 - **可选 MCP 协作**：若当前 Agent 环境已连接 AE MCP，可用于辅助回读图层数与预览；若工具只支持描边，仍用 JSX 生成闭合填充和复合内孔。无 MCP 时直接用本地脚本、导出 PNG 与 `inkcheck.py` 核验。无需修改全局脚本权限。
 - **无 AE 环境**：仍可完整生成 Skia 预览图、`check.json` 与独立的 `Build.jsx`，交付时明确说明尚未实际运行 AE。
 
+### Windows 无界面批处理
+
+交互运行可在已启动的空白 AE 中用 `AfterFX.com -r` 加载脚本，并用 PNG 证明片核对输出。冷启动批处理可在新的隔离会话试用 `AfterFX.com -noui -r`。遇中文或空格路径的编码问题，把命令行入口换成位于纯 ASCII 路径的引导 JSX。引导脚本写 ASCII，把实际路径中的非 ASCII 字符转义为 JavaScript 的 Unicode 序列。实际工程和素材仍可放在原输出目录。启动前确认只有可用于验证的 AE 会话。
+
+冷启动后先确认脚本日志、完成状态与 AEP 成功落盘。批处理用唯一的完成文件和有时限的轮询，避免进程退出后还等待辅助进程。只有独占启动的自动化会话才可在脚本里请求退出。若界面阻塞，先查看具体弹窗；遇权限问题先核对能否读取 AE 的启动设置。
+
+无头出图走独立渲染环节。先由 JSX 在 AEP 中保存渲染队列与输出路径，再用 `aerender.exe -project <aep>` 渲染。针对目标合成选透明或带底的输出，逐帧核对实际通道。若用预设，先从当前安装的队列项目读取真实的模板列表，再根据所需的容器、编码和通道选择。部分模板名本地化。交互模式下可用的 `saveFrameToPng()` 需单独验证无界面行为。
+
 复制 `scripts/export.jsx` 到 `Lettering.aep` 旁并在对应工程运行，可得 `frames` 与 `alpha` 两套 PNG。等待文件数量、完整性和最后一帧都通过验证再编码。以下为 30 fps 示例：
 
 ```bash
@@ -86,3 +96,30 @@ ffmpeg -framerate 30 -i alpha/f%06d.png -c:v prores_ks -profile:v 4 -pix_fmt yuv
 ```
 
 整曲表用 `python -B "$S/scripts/cues.py" ./lyrics.csv ./review.csv --fps 30`。输入 UTF-8 CSV，列 `text,start,end`，秒数制。可加 `read,release,design`。也支持工作区的“原词、入画、退净、可读、形变、演出”或“原词、起秒、出秒、设计”。帧率可写 `24000/1001`。输出为检查表，不能代替实际看片。按组接回原项目时以整曲时间线统一量化，避免分段四舍五入累计误差。
+
+### 整曲工程组织与合成质感
+
+- 整曲按总合成、分幕、单句排。总合成管理音轨和无字底片，分幕限定各段活跃区间，单句预合成持有可编辑字层。在单句层给需要的字保留独立笔画组，按句的起止帧裁切。
+- 生成器对几何恒定的图层只写一次路径，淡入退场保留独立不透明度键。几何变化仍保留逐帧路径。若自行编排整曲，对纯位移、缩放和旋转可试 AE 原生 Transform 键，在代表句核对锚点、曲线、快门和采样帧。偏旁动作从已核对的笔画或部件集合出发。
+- 高反差字压在复杂底图上时，可先试阅读区背后的柔和局部压暗，让细横保持清楚。作套印、柔影或微光时，先把整句墨迹合成，再在父级叠加。套印检查交叉笔画内部的接缝；柔影和微光检查压缩后细横的清晰度。人物穿插和水面反射可以通过前后文字预合成及独立反射层完成，动作和参数随镜头调节。
+
+### 无头构建和透明阅读帧
+
+在 Windows 安装对应的 Pillow 与 tifffile，另准备常规字体和 KAGE 依赖。指定包含 AfterFX.com 和 aerender.exe 的 Support Files 目录，以及一个尚未存在的输出目录。
+
+~~~powershell
+python -B "$S/scripts/ae_run.py" "$S/references/ja-mincho.json" "./真実 无头" --support "$AE_SUPPORT"
+python -B "$S/scripts/letter.py" "$S/references/elong.json" "./音 长横"
+~~~
+
+引导脚本在独立临时目录创建。系统临时目录含非 ASCII 字符时，可用 --temp-root 指定现有 ASCII 目录。脚本启动独立无界面会话，检查空工程，通过 ae.log 和 ae_done.flag 监控建工程结果。默认每阶段超时 180 秒。发生超时时先核对进程和日志，再用新目录重试。
+
+Lettering.aep 保留一个透明合成的单帧渲染队列项。优先选带 Alpha 的 TIFF 模板，或使用可用的 PNG 模板。转换 8 位 RGBA TIFF 时将预乘色转为直通色。检查 ae-result.json、实际 PNG 及 Alpha 范围。缺合适模板、仅有 RGB 或整帧全透明时会报告失败。
+
+### 逐段伸长横画
+
+参考 [音的长横](elong.json)。在 glyph 中加 "elong": [{"seg":5,"side":"right","target_x":272,"f0":4,"f1":15,"gap":12}]。seg 为 segments.json 内从 1 起的原始段号，target_x 使用 200 单位字面坐标。side 取 left 或 right。起止帧都包括，之前保持原形，之后保持目标长度。curve 默认 smooth，亦可用 linear、in、out。多个独立横段可各声明一次。
+
+适用于独占一个运动单元、从左向右绘制的 KAGE 直横。选择逐笔或候选审阅模式。横折等复合笔画、整字模式、edit 和 replace 不能与这一变形混用。伸长时复用原始部件和选项，每帧仅更新目标横段。另行施加的位移、旋转及缩放影响最终画面。
+
+gap 指输出像素间距，默认 4。检查每个可见帧上运动笔画与所有其他字可见笔画的实际墨迹轮廓。相交或距离低于阈值时，check.json 的 review 记录双方笔号及帧号，elong_clearance 记录最小间距与对应帧。刻意交叠也会提示，需结合画面审阅。

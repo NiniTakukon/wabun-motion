@@ -1,5 +1,14 @@
 # 和文モーション（`wabun-motion`）
 
+## オフラインの明朝・ゴシック
+
+字形のスタイルと動かす単位を決めてから、字形データを選びます。
+[明朝](references/ja-mincho.json)と[ゴシック](references/ja-gothic.json)は同じ「真実」で試せます。
+楷書の字形を使う場合は[楷書サンプル](references/ja-kaisho.json)を選びます。
+筆順を確認した字形は stroke、字全体は whole、確認中の分割は candidate です。
+字形や筆画の対応が不足している場合は、glyph_source.py の事前検査で文字ごとに確認してください。
+[用字計画とコマンド](references/typography.md)
+
 `wabun-motion` は、日本語の歌詞 MV・PV、動的文字組み、一文字タイトルを設計するための汎用 Agent Skill（Antigravity / Claude Code / Codex / Cursor / Gemini CLI 等に対応）です。歌詞と映像の関係から一行ごとの演出を組み立て、必要に応じて筆画単位のアニメーションへ展開します。日本語の字形資料として AnimCJK の全データを同梱しているため、通信なしで輪郭・筆順・中心線を参照できます。
 
 中文ガイドは [SKILL.md](SKILL.md) を参照してください。

@@ -16,19 +16,26 @@
     l.label=Number(b.id.split('.')[0])%2?8:14;
     var tr=l.property('ADBE Transform Group');
     tr.property('ADBE Anchor Point').setValue([0,0]);tr.property('ADBE Position').setValue([0,0]);
-    for(var p=0;p<a[0][2].length;p++)root.addProperty('ADBE Vector Shape - Group').name=b.name+' · '+(p+1);
+    var paths=b.static_paths||a[0][2];
+    for(var p=0;p<paths.length;p++)root.addProperty('ADBE Vector Shape - Group').name=b.name+' · '+(p+1);
     var fill=root.addProperty('ADBE Vector Graphic - Fill');
     fill.property('ADBE Vector Fill Color').setValue(b.color);
     fill.property('ADBE Vector Fill Rule').setValue(2);
+    if(b.static_paths)for(p=0;p<paths.length;p++)root.property(p+1).property('ADBE Vector Shape').setValue(bez(paths[p]));
     for(var n=0;n<a.length;n++){
       var t=a[n][0]/fps;
       tr.property('ADBE Opacity').setValueAtTime(t,a[n][1]);
-      for(p=0;p<a[n][2].length;p++)root.property(p+1).property('ADBE Vector Shape').setValueAtTime(t,bez(a[n][2][p]));
+      if(!b.static_paths)for(p=0;p<paths.length;p++)root.property(p+1).property('ADBE Vector Shape').setValueAtTime(t,bez(a[n][2][p]));
     }
   }
   hero.layers.addSolid(d.background,'Proof background',d.size[0],d.size[1],1,d.frames/fps);
   hero.layers.add(ink);
   hero.time=ink.time=d.settle/fps;
-  hero.openInViewer();app.project.save(dst);
-  hero.saveFrameToPng(d.settle/fps,File(base+'AE.png'));
+  if(typeof wabunQueueFrame === "function"){
+    wabunQueueFrame(ink,d.settle);
+    app.project.save(dst);
+  } else {
+    hero.openInViewer();app.project.save(dst);
+    hero.saveFrameToPng(d.settle/fps,File(base+'AE.png'));
+  }
 })(/*PLAN*/);

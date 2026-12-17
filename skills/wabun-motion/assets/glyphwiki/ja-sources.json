@@ -1,0 +1,188 @@
+{
+  "animcjk": {
+    "commit": "5bcfadee2ecdea8f87bea22fef6985017b116191",
+    "drawable_records": 7554,
+    "empty_records": [
+      "U+3000"
+    ],
+    "fetched": "2026-12-16",
+    "files": {
+      "graphicsJa.txt": {
+        "bytes": 23294938,
+        "git_blob_sha1": "33c47e63fcf1fcc899c2aa0be57473a3989f3bab",
+        "records": 7368,
+        "sha256": "60d53220b3b09935c912a8cf1b7d3ba256af0803b7b0abb3b1bb1ba5f1c3e795"
+      },
+      "graphicsJaKana.txt": {
+        "bytes": 207292,
+        "git_blob_sha1": "00c730996f378aa6ea3d10d71e6410ffcc4d0d0b",
+        "records": 187,
+        "sha256": "75bebed86fe1e69198406738927c79f2c39655c8f3a4e533559ed358add5a7eb"
+      }
+    },
+    "format": "JSON Lines (one character record per line; viewBox 1024, upstream baseline Y=900)",
+    "license": {
+      "graphicsJa.txt": "Arphic Public License. Retain licenses/ANIMCJK_LICENSE.txt and licenses/APL-english-ARPHICPL.TXT.",
+      "graphicsJaKana.txt": "Follow upstream AnimCJK terms. Retain licenses/ANIMCJK_LICENSE.txt, licenses/APL-english-ARPHICPL.TXT and licenses/LGPL-3.0.txt."
+    },
+    "project": "AnimCJK",
+    "total_records": 7555,
+    "upstream": "https://github.com/parsimonhi/animCJK"
+  },
+  "archive_local_acquired_utc": "2026-12-17T10:54:28.097608+00:00",
+  "archive_members": [
+    {
+      "mtime_utc": "2026-12-16T17:00:16+00:00",
+      "name": "dump_newest_only.txt",
+      "size": 303079696
+    },
+    {
+      "mtime_utc": "2026-12-16T17:01:17+00:00",
+      "name": "dump_all_versions.txt",
+      "size": 956710628
+    },
+    {
+      "mtime_utc": "2009-06-04T14:08:55+00:00",
+      "name": "LICENSE.txt",
+      "size": 786
+    },
+    {
+      "mtime_utc": "2026-09-20T07:24:25+00:00",
+      "name": "README_en.txt",
+      "size": 2168
+    },
+    {
+      "mtime_utc": "2026-09-20T07:24:25+00:00",
+      "name": "README_ja.txt",
+      "size": 2402
+    }
+  ],
+  "archive_sha256": "1b430fc71766d5481dc9855a212a7799c6a0a4d3114ca8e13489f6297e6bdf42",
+  "archive_url": "https://glyphwiki.org/dump.tar.gz",
+  "engine": "0.7.0",
+  "index_bytes": 3986475,
+  "index_sha256": "691c4e250d43e5a726d8b9eeb5654f9b00dd9c2bdea31c60bf2f7bc86fec3acc",
+  "license_sha256": "1435fc6023e5e48fbf3f98ceeb2b2401a11884bb2d9d9d964a13b539a2e249cc",
+  "pilot_sha256": "118927cb3a650085bfeee1d6d6c78c4541ff25a61efec80c7507f5c790262594",
+  "records": 11200,
+  "rule": "kage-0.7.0-segments-v1",
+  "stats": {
+    "by_category": {
+      "kana_table": {
+        "gothic": {
+          "candidate": 2,
+          "outline_only": 177,
+          "verified_strokes": 6
+        },
+        "mincho": {
+          "candidate": 2,
+          "outline_only": 177,
+          "verified_strokes": 6
+        }
+      },
+      "kana_table/mark": {
+        "gothic": {
+          "candidate": 1,
+          "outline_only": 1
+        },
+        "mincho": {
+          "candidate": 1,
+          "outline_only": 1
+        }
+      },
+      "kanji_components_table": {
+        "gothic": {
+          "candidate": 4081,
+          "outline_only": 1951,
+          "space": 1,
+          "unresolved": 1268,
+          "verified_strokes": 8
+        },
+        "mincho": {
+          "candidate": 4082,
+          "outline_only": 1950,
+          "space": 1,
+          "unresolved": 1268,
+          "verified_strokes": 8
+        }
+      },
+      "kanji_components_table/mark": {
+        "gothic": {
+          "unresolved": 59
+        },
+        "mincho": {
+          "unresolved": 59
+        }
+      }
+    },
+    "closures": 7554,
+    "drawable_target": 7554,
+    "faces": {
+      "gothic": {
+        "drawable": 7554,
+        "statuses": {
+          "candidate": 4084,
+          "outline_only": 2129,
+          "space": 1,
+          "unresolved": 1327,
+          "verified_strokes": 14
+        },
+        "warnings": 305
+      },
+      "mincho": {
+        "drawable": 7554,
+        "statuses": {
+          "candidate": 4085,
+          "outline_only": 2128,
+          "space": 1,
+          "unresolved": 1327,
+          "verified_strokes": 14
+        },
+        "warnings": 170
+      }
+    },
+    "pending_region": 1327,
+    "roots": 7554,
+    "target_records": 7555
+  },
+  "version": "ja-glyphwiki-2026-12-17",
+  "baseline_commit": "c1cf60a6f5519eb65cf3e536d1f3eb4b3617370c",
+  "fonts": {
+    "DelaGothicOne-Regular.ttf": {
+      "sha256": "4ff87a0965f1b0505e5a2c58424bc6ad3cff27e56a82f21c2fc9d6b0e3857ee2",
+      "name": "Dela Gothic One",
+      "version": "Version 1.005",
+      "license": "DelaGothicOne-OFL.txt",
+      "license_sha256": "c0014792d4f4abc0508c295b277f2b17ae44465c8dc88d12af9cea48279b5fda"
+    },
+    "KaiseiDecol-Regular.ttf": {
+      "sha256": "fb9202b97944fa00b5f145ad4701def5c306bcd0d26407917baef9e01b042056",
+      "name": "Kaisei Decol",
+      "version": "Version 5.003",
+      "license": "KaiseiDecol-OFL.txt",
+      "license_sha256": "6c5445d4febbf6d84025b874a85c51e7e4bfa7495279eccdb4c317a6de857b46"
+    },
+    "YujiSyuku-Regular.ttf": {
+      "sha256": "82728ebafc8c97391e2dab633414a806f344b8e4e2227d307179f07b548fca61",
+      "name": "Yuji Syuku",
+      "version": "Version 3.002",
+      "license": "YujiSyuku-OFL.txt",
+      "license_sha256": "ef7c85c72ae94381c8bc4832ae4e6fbabdeafa2bb8a31313cd75dce95a690256"
+    },
+    "ZenMaruGothic-Bold.ttf": {
+      "sha256": "fe24426b9c8b5523a0146a8235c8674eccf0493af354a53ec895c3596d9eb745",
+      "name": "Zen Maru Gothic Bold",
+      "version": "Version 1.001",
+      "license": "ZenMaruGothic-OFL.txt",
+      "license_sha256": "2a20cf7ce1909d8ee1e949095d340f7d7656705f7c810a2d6faf56800ad0cb3d"
+    }
+  },
+  "engine_assets": {
+    "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "kage-engine-0.7.0-source.zip": "67612f7bb77152d6992fa09203d1cea8f53b59cc53989ad43bfaa7af0a25d940"
+  },
+  "pilot_reference": {
+    "commit": "9b39713b8901dbd8ac7fc69d27935168e3e44553",
+    "url": "https://github.com/KanjiVG/kanjivg"
+  }
+}

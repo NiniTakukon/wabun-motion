@@ -77,7 +77,7 @@ There are also other samples available in the [samples](samples/) directory.
 
 ### 1. API仕様の変更
 
-- [`Mincho`](docs/classes/Mincho.md), [`Gothic`](docs/classes/Gothic.md)クラスを新設し、書体特有のパラメータを `Kage` クラスから移動しました。
+- [`Mincho`](lib/cjs/font/mincho/index.d.ts), [`Gothic`](lib/cjs/font/gothic/index.d.ts)クラスを新設し、書体特有のパラメータを `Kage` クラスから移動しました。
     - パラメータは[`Kage.kFont`](docs/classes/Kage.md#kfont)経由で調整可能です（`kage.kFont.kMinWidthT` など）。
 - [`Kage.makeGlyphSeparated`](docs/classes/Kage.md#makeglyphseparated)を追加しました。
     - [kage-editor](https://github.com/kurgm/kage-editor)用です。
@@ -120,3 +120,4 @@ There are also other samples available in the [samples](samples/) directory.
 ## License / ライセンス
 
 GPL v3
+

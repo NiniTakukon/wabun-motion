@@ -33,7 +33,8 @@ def audit(plan,root,image,region=None):
     for g in plan['glyphs']:
         x,y,W,H=g['box']
         slant=slant_of(g)
-        f,name,p,_=source(resolve_font(g,root),g['char'],g.get('index',0),g.get('axes'))
+        localized='typography' in plan and not g.get('recipe')
+        f,name,p,_=source(resolve_font(g,root),g['char'],g.get('index',0),g.get('axes'),localized=localized)
         canvas.save()
         # Match letter.py geom: scale into the box, shear in output pixels, then place.
         canvas.translate(x+slant*H*.5,y)

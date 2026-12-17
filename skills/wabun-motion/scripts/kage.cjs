@@ -11,20 +11,35 @@ catch (e) {
 const { Kage } = engine;
 const input=JSON.parse(fs.readFileSync(0,'utf8'));
 const result=[];
-for(const {id,font={},edit={},groups,face="mincho"} of input.jobs){
+function compile({id,font={},edit={},groups,face="mincho",whole=false,elong}){
   const k=new Kage();
   if(!['mincho','gothic','round','pixel','bevel','inline'].includes(face)) throw Error("Unknown face "+face);
   if(face!=='mincho'){ k.kShotai=k.kGothic; k.kFont.kWidth=face==='inline'?8:6; }
   k.kUseCurve=true;
-  for(const [key,v] of Object.entries(input.db)) k.kBuhin.push(key,v);
   for(const [key,v] of Object.entries(font)){
     if(!Object.hasOwn(k.kFont,key)||!key.startsWith("k")||!([v].flat().every(Number.isFinite))) throw Error("Unknown font value "+key);
     k.kFont[key]=v;
   }
   // Reject missing references and loops, which may otherwise silently remove components.
-  function walk(key,stack=[]){
-    if(stack.includes(key)||!Object.hasOwn(input.db,key)) throw Error("Unresolved component "+key);
-    for(const q of input.db[key].split('$')) if(q.startsWith("99:"))walk(q.split(':')[7],stack.concat(key));
+  const provenance = [];
+  const loaded = new Set();
+  function walk(key, chain=[]){
+    const names = chain.map(frame => frame.id);
+    const trace = [...names, key].join(" -> ");
+    if(names.includes(key)) throw Error("Dependency cycle: "+trace);
+    if(!Object.hasOwn(input.db,key)) throw Error("Missing component: "+trace);
+    const data = input.db[key];
+    if(typeof data !== "string" || !data.trim()) throw Error("Empty definition: "+trace);
+    if(!loaded.has(key)){
+      k.kBuhin.push(key,data);
+      loaded.add(key);
+    }
+    data.split('$').forEach((record,index) => {
+      const frame = {id:key, row:index+1, record};
+      const fields = record.split(':');
+      if(fields[0] === "99") walk(fields[7],[...chain,frame]);
+      else if(input.audit) provenance.push({source:key, row:index+1, record, chain});
+    });
   }
   walk(id);
   const raw=k.getEachStrokes(input.db[id]);
@@ -50,9 +65,67 @@ for(const {id,font={},edit={},groups,face="mincho"} of input.jobs){
     if(!join)proposed.push([]);
     proposed.at(-1).push(i+1);
   });
-  const grouped=groups||proposed;
-  if(grouped.flat().sort((a,b)=>a-b).some((n,i)=>n!==i+1)||grouped.flat().length!==rows.length)throw Error("Every raw segment must be used exactly once");
-  const shapes=grouped.map(indices=>indices.flatMap(n=>[...parts[n-1].generateSVG(true).matchAll(/<path d="([^"]+)"/g)].map(m=>m[1])));
-  result.push({id,rows,proposed,grouped,shapes});
+  const rawShapes = parts.map(part => [...part.generateSVG(true).matchAll(/<path d="([^"]+)"/g)].map(m => m[1]));
+  const controls = rows.flatMap((row,i) => row[0] === 0 && rawShapes[i].length === 0 ? [i+1] : []);
+  const rawIds = rows.map((_,i) => i+1);
+  const effective = input.audit ? rawIds.filter(n => !controls.includes(n)) : rawIds;
+  if(input.audit && effective.some(n => rawShapes[n-1].length === 0))
+    throw Error("Empty non-control segment(s) in "+id+": "+effective.filter(n => !rawShapes[n-1].length));
+  const suggested = input.audit ? proposed.map(group => group.filter(n => effective.includes(n))).filter(group => group.length) : proposed;
+  const grouped = whole ? [effective] : (groups ?? suggested);
+  if(!Array.isArray(grouped) || !grouped.length || grouped.some(g => !Array.isArray(g) || !g.length))
+    throw Error("Groups require nonempty arrays");
+  const flat = grouped.flat().sort((a,b)=>a-b);
+  if(flat.length!==effective.length || flat.some((n,i)=>n!==effective[i]))
+    throw Error("Every effective raw segment must be used exactly once (effective: "+effective+")");
+  const shapes=grouped.map(indices=>indices.flatMap(n=>rawShapes[n-1]));
+  const output = {id,rows,proposed:suggested,grouped,shapes};
+  if(elong!==undefined){
+    if(whole || Object.keys(edit).length || !Array.isArray(elong) || !elong.length)
+      throw Error("Use a nonempty elong array with separate strokes and no edit");
+    const used=new Set();
+    output.elong=elong.map(spec=>{
+      const {seg,side,target_x,f0,f1,curve="smooth",gap=4}=spec;
+      const row=rows[seg-1];
+      const stroke=grouped.findIndex(group=>group.includes(seg));
+      if(!Number.isInteger(seg) || !row || row[0]!==1 || row[4]!==row[6] ||
+         row[3]>=row[5] || stroke<0 || grouped[stroke].length!==1)
+        throw Error("elong needs a standalone horizontal segment: "+seg);
+      if(used.has(seg)) throw Error("Duplicate elong segment "+seg);
+      used.add(seg);
+      if(![f0,f1,input.frames].every(Number.isInteger) || f0<0 || f1<=f0 || f1>=input.frames)
+        throw Error("Invalid elong frame range");
+      if(!["left","right"].includes(side) || !Number.isFinite(target_x) ||
+         (side==="left" ? target_x>=row[3] : target_x<=row[5]))
+        throw Error("elong must extend the specified endpoint outward");
+      if(!Number.isFinite(gap) || gap<0) throw Error("Invalid elong gap");
+      const easing={smooth:t=>t*t*(3-2*t),linear:t=>t,in:t=>t**3,out:t=>1-(1-t)**3};
+      if(!Object.hasOwn(easing,curve)) throw Error("Invalid elong curve");
+      const start=side==="left" ? row[3] : row[5];
+      const samples=[];
+      for(let f=f0;f<=f1;f++){
+        const x=start+(target_x-start)*easing[curve]((f-f0)/(f1-f0));
+        // Preserve component transforms and options. Freeze all other strokes.
+        const strokes=k.getEachStrokes(data);
+        strokes[seg-1][side==="left" ? "x1" : "x2"]=x;
+        const polygons=new engine.Polygons();
+        k.kFont.getDrawers(strokes)[seg-1](polygons);
+        const paths=[...polygons.generateSVG(true).matchAll(/<path d="([^"]+)"/g)].map(m=>m[1]);
+        if(!paths.length) throw Error("Empty elong at frame "+f);
+        samples.push({x,paths});
+      }
+      return {seg,stroke:stroke+1,side,f0,f1,gap,samples};
+    });
+  }
+  if(input.audit) Object.assign(output,{rawShapes,controls,provenance});
+  return output;
+}
+for(const job of input.jobs){
+  try {
+    result.push(compile(job));
+  } catch(error){
+    if(!input.audit) throw error;
+    result.push({id:job.id,error:error.message});
+  }
 }
 process.stdout.write(JSON.stringify(result));

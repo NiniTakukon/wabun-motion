@@ -398,7 +398,7 @@ def _bundled_reference(char, ref_char, prefer_file, require_medians):
     return None
 
 
-def resolve_reference(char, spec, root, svg_char=None, require_medians=False, missing_ok=False, emit_warning=True):
+def resolve_reference(char, spec, root, svg_char=None, require_medians=False, missing_ok=False, emit_warning=True, allow_fallback=True):
     """Resolve an explicit local SVG first, then compatible bundled AnimCJK data."""
     _single_char(char, 'char')
     ref_char = source_char(char, svg_char)
@@ -433,6 +433,8 @@ def resolve_reference(char, spec, root, svg_char=None, require_medians=False, mi
         info['warnings'] = []
         return info
 
+    if not allow_fallback:
+        raise FileNotFoundError('Reference SVG missing: ' + str(path))
     reference = _bundled_reference(char, ref_char, prefer_file=True, require_medians=require_medians)
     if reference is None:
         if missing_ok:

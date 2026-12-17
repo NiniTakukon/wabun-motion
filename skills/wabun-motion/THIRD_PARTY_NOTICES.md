@@ -34,3 +34,5 @@ subject to its terms: for example, generated `Build.jsx` embeds the project's
 `native.jsx` template. Check the terms of any glyphs, fonts, footage, lyrics,
 music or other external inputs you redistribute. The standalone promotional
 PDF and demo video are not licensed by this package notice.
+
+The Japanese KAGE index keeps exact dependency names and pins the reviewed pilot definitions. See assets/glyphwiki/ja-sources.json for provenance and counts, and assets/glyphwiki/LICENSE-GlyphWiki.txt for the license from the source archive. KanjiVG provided the stroke order reference. The index contains KAGE skeletons and group numbers.

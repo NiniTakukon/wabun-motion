@@ -41,6 +41,7 @@ def attach(info,reference,mapping=None,svg_char=None):
     for key in ('source','requested_source','actual_source','svg','reference_char','svg_char','warnings','fallback'):
         if key in ref:info[key]=ref[key]
 
+    info['reference_source']=ref.get('actual_source',ref.get('source'))
     source_strokes=ref['strokes'];medians=ref['medians']
     if not source_strokes:raise ValueError('Reference character has no strokes')
     if len(source_strokes)!=len(medians):

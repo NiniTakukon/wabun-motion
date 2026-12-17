@@ -1,0 +1,1783 @@
+{
+  "schema": 1,
+  "skill": "wabun-motion",
+  "feature": "glyph.radical_groups",
+  "cases": [
+    {
+      "id": "compile-semantics",
+      "title": "Mincho verified strokes apply group keys, color and name",
+      "status": "pass",
+      "char": "流",
+      "style": "mincho",
+      "granularity": "stroke",
+      "checks": [
+        {
+          "name": "preflight ok",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "glyphs": [
+              {
+                "index": 1,
+                "char": "流",
+                "requested_style": "mincho",
+                "outline_source": "assets/glyphwiki/ja-index.json",
+                "reference_source": "https://github.com/KanjiVG/kanjivg/blob/9b39713b8901dbd8ac7fc69d27935168e3e44553/kanji/06d41.svg",
+                "glyph_id": "u6d41-j",
+                "granularity": "stroke",
+                "group_status": "verified_strokes",
+                "fallback_reason": null,
+                "radical_groups": [
+                  {
+                    "strokes": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "name": "氵",
+                    "color": [
+                      0.85,
+                      0.18,
+                      0.24
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        -30,
+                        0,
+                        1,
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        8,
+                        0,
+                        0,
+                        1,
+                        1,
+                        0,
+                        100
+                      ]
+                    ],
+                    "curve": "out",
+                    "end": 16
+                  }
+                ],
+                "radical_summary": {
+                  "group_count": 1,
+                  "grouped_strokes": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "ungrouped_strokes": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                  ],
+                  "groups": [
+                    {
+                      "name": "氵",
+                      "strokes": [
+                        1,
+                        2,
+                        3
+                      ],
+                      "has_keys": true,
+                      "key_count": 2,
+                      "has_color": true,
+                      "has_name": true,
+                      "has_pivot": false
+                    }
+                  ]
+                },
+                "locale": "ja",
+                "role": "body",
+                "word": null,
+                "repeat": null,
+                "intentional_mix": false,
+                "dependencies_sha256": "a61fdf755ad6c2985a87a1845db1cdc4593b70147ab44b834da5c65e9f0decf4",
+                "count": 10
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "name": "preflight radical_groups normalized",
+          "ok": true,
+          "detail": [
+            {
+              "strokes": [
+                1,
+                2,
+                3
+              ],
+              "name": "氵",
+              "color": [
+                0.85,
+                0.18,
+                0.24
+              ],
+              "keys": [
+                [
+                  0,
+                  -30,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  100
+                ]
+              ],
+              "curve": "out",
+              "end": 16
+            }
+          ]
+        },
+        {
+          "name": "preflight radical_summary",
+          "ok": true,
+          "detail": {
+            "group_count": 1,
+            "grouped_strokes": [
+              1,
+              2,
+              3
+            ],
+            "ungrouped_strokes": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "groups": [
+              {
+                "name": "氵",
+                "strokes": [
+                  1,
+                  2,
+                  3
+                ],
+                "has_keys": true,
+                "key_count": 2,
+                "has_color": true,
+                "has_name": true,
+                "has_pivot": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "independent stroke layers preserved",
+          "ok": true,
+          "detail": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8",
+            "1.9",
+            "1.10"
+          ]
+        },
+        {
+          "name": "radical report enumerates member layers",
+          "ok": true,
+          "detail": {
+            "glyph": 1,
+            "char": "流",
+            "name": "氵",
+            "strokes": [
+              1,
+              2,
+              3
+            ],
+            "stroke_count": 10,
+            "pivot": [
+              347.9458,
+              266.6132
+            ],
+            "pivot_source": "group_centroid",
+            "has_keys": true,
+            "keyframes": 2,
+            "curve": "out",
+            "end": 16,
+            "color": [
+              0.85,
+              0.18,
+              0.24
+            ],
+            "layers": [
+              {
+                "stroke": 1,
+                "id": "1.1",
+                "name": "01 流 01 氵",
+                "color": [
+                  0.85,
+                  0.18,
+                  0.24
+                ],
+                "inherited_keys": true,
+                "inherited_color": true,
+                "inherited_name": true,
+                "pivot_source": "group_centroid"
+              },
+              {
+                "stroke": 2,
+                "id": "1.2",
+                "name": "01 流 02 第二点",
+                "color": [
+                  0.0,
+                  0.8,
+                  0.2
+                ],
+                "inherited_keys": true,
+                "inherited_color": false,
+                "inherited_name": false,
+                "pivot_source": "group_centroid"
+              },
+              {
+                "stroke": 3,
+                "id": "1.3",
+                "name": "01 流 03 氵",
+                "color": [
+                  0.1,
+                  0.1,
+                  0.9
+                ],
+                "inherited_keys": false,
+                "inherited_color": false,
+                "inherited_name": true,
+                "pivot_source": "group_centroid"
+              }
+            ],
+            "independent_layers": true
+          }
+        },
+        {
+          "name": "group name and color applied",
+          "ok": true,
+          "detail": {
+            "name": "01 流 01 氵",
+            "color": [
+              0.85,
+              0.18,
+              0.24
+            ]
+          }
+        },
+        {
+          "name": "per-stroke color and name override group",
+          "ok": true,
+          "detail": {
+            "name": "01 流 02 第二点",
+            "color": [
+              0.0,
+              0.8,
+              0.2
+            ]
+          }
+        },
+        {
+          "name": "per-stroke keys override while inheriting group color/name",
+          "ok": true,
+          "detail": {
+            "name": "01 流 03 氵",
+            "color": [
+              0.1,
+              0.1,
+              0.9
+            ]
+          }
+        },
+        {
+          "name": "non-member stroke keeps default color/name",
+          "ok": true,
+          "detail": {
+            "name": "01 流 04",
+            "color": [
+              0.99,
+              0.976,
+              0.93
+            ]
+          }
+        },
+        {
+          "name": "group keys move and fade in",
+          "ok": true,
+          "detail": {
+            "opacity": [
+              0.0,
+              100.0
+            ]
+          }
+        },
+        {
+          "name": "override stroke inherits group keys",
+          "ok": true,
+          "detail": {
+            "opacity": [
+              0.0,
+              100.0
+            ]
+          }
+        },
+        {
+          "name": "stroke keys override group keys",
+          "ok": true,
+          "detail": {
+            "opacity": 100.0
+          }
+        },
+        {
+          "name": "group end bounds layer frames",
+          "ok": true,
+          "detail": [
+            0,
+            15
+          ]
+        },
+        {
+          "name": "non-member geometry unchanged",
+          "ok": true
+        }
+      ],
+      "layers": 10,
+      "groups": [
+        {
+          "glyph": 1,
+          "char": "流",
+          "name": "氵",
+          "strokes": [
+            1,
+            2,
+            3
+          ],
+          "stroke_count": 10,
+          "pivot": [
+            347.9458,
+            266.6132
+          ],
+          "pivot_source": "group_centroid",
+          "has_keys": true,
+          "keyframes": 2,
+          "curve": "out",
+          "end": 16,
+          "color": [
+            0.85,
+            0.18,
+            0.24
+          ],
+          "layers": [
+            {
+              "stroke": 1,
+              "id": "1.1",
+              "name": "01 流 01 氵",
+              "color": [
+                0.85,
+                0.18,
+                0.24
+              ],
+              "inherited_keys": true,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 2,
+              "id": "1.2",
+              "name": "01 流 02 第二点",
+              "color": [
+                0.0,
+                0.8,
+                0.2
+              ],
+              "inherited_keys": true,
+              "inherited_color": false,
+              "inherited_name": false,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 3,
+              "id": "1.3",
+              "name": "01 流 03 氵",
+              "color": [
+                0.1,
+                0.1,
+                0.9
+              ],
+              "inherited_keys": false,
+              "inherited_color": false,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            }
+          ],
+          "independent_layers": true
+        }
+      ]
+    },
+    {
+      "id": "shared-pivot",
+      "title": "Group rotation shares centroid or explicit pivot",
+      "status": "pass",
+      "char": "音",
+      "style": "mincho",
+      "granularity": "stroke",
+      "checks": [
+        {
+          "name": "preflight ok",
+          "ok": true,
+          "detail": [
+            {
+              "index": 1,
+              "char": "音",
+              "requested_style": "mincho",
+              "outline_source": "assets/glyphwiki/ja-index.json",
+              "reference_source": "https://github.com/KanjiVG/kanjivg/blob/9b39713b8901dbd8ac7fc69d27935168e3e44553/kanji/097f3.svg",
+              "glyph_id": "u97f3-j",
+              "granularity": "stroke",
+              "group_status": "verified_strokes",
+              "fallback_reason": null,
+              "radical_groups": [],
+              "radical_summary": null,
+              "locale": "ja",
+              "role": "body",
+              "word": null,
+              "repeat": null,
+              "intentional_mix": false,
+              "dependencies_sha256": "5004dae9a66df3bd1b2f23a1d9aa7c8723da84951381bf5d48924f9d72f2c91e",
+              "count": 9
+            }
+          ]
+        },
+        {
+          "name": "rotation uses shared group centroid pivot",
+          "ok": true
+        },
+        {
+          "name": "group without keys keeps member geometry",
+          "ok": true
+        },
+        {
+          "name": "color-only group still sets name and color",
+          "ok": true,
+          "detail": {
+            "name": "01 音 06 日",
+            "color": [
+              0.2,
+              0.7,
+              0.4
+            ]
+          }
+        },
+        {
+          "name": "end=9 stops layer before frame 9",
+          "ok": true,
+          "detail": 8
+        },
+        {
+          "name": "reported pivot matches shared centroid",
+          "ok": true,
+          "detail": {
+            "reported": [
+              626.8665,
+              244.5534
+            ],
+            "computed": [
+              626.8665,
+              244.5534
+            ]
+          }
+        },
+        {
+          "name": "explicit group pivot drives rotation",
+          "ok": true,
+          "detail": [
+            120.0,
+            260.0
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "glyph": 1,
+          "char": "音",
+          "name": "立",
+          "strokes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "stroke_count": 9,
+          "pivot": [
+            626.8665,
+            244.5534
+          ],
+          "pivot_source": "group_centroid",
+          "has_keys": true,
+          "keyframes": 2,
+          "curve": "out",
+          "end": 9,
+          "color": [
+            0.9,
+            0.5,
+            0.2
+          ],
+          "layers": [
+            {
+              "stroke": 1,
+              "id": "1.1",
+              "name": "01 音 01 立",
+              "color": [
+                0.9,
+                0.5,
+                0.2
+              ],
+              "inherited_keys": true,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 2,
+              "id": "1.2",
+              "name": "01 音 02 立",
+              "color": [
+                0.9,
+                0.5,
+                0.2
+              ],
+              "inherited_keys": true,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 3,
+              "id": "1.3",
+              "name": "01 音 03 立",
+              "color": [
+                0.9,
+                0.5,
+                0.2
+              ],
+              "inherited_keys": true,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 4,
+              "id": "1.4",
+              "name": "01 音 04 立",
+              "color": [
+                0.9,
+                0.5,
+                0.2
+              ],
+              "inherited_keys": true,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 5,
+              "id": "1.5",
+              "name": "01 音 05 立",
+              "color": [
+                0.9,
+                0.5,
+                0.2
+              ],
+              "inherited_keys": true,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            }
+          ],
+          "independent_layers": true
+        },
+        {
+          "glyph": 1,
+          "char": "音",
+          "name": "日",
+          "strokes": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "stroke_count": 9,
+          "pivot": [
+            605.5952,
+            457.381
+          ],
+          "pivot_source": "group_centroid",
+          "has_keys": false,
+          "keyframes": 0,
+          "curve": null,
+          "end": null,
+          "color": [
+            0.2,
+            0.7,
+            0.4
+          ],
+          "layers": [
+            {
+              "stroke": 6,
+              "id": "1.6",
+              "name": "01 音 06 日",
+              "color": [
+                0.2,
+                0.7,
+                0.4
+              ],
+              "inherited_keys": false,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 7,
+              "id": "1.7",
+              "name": "01 音 07 日",
+              "color": [
+                0.2,
+                0.7,
+                0.4
+              ],
+              "inherited_keys": false,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 8,
+              "id": "1.8",
+              "name": "01 音 08 日",
+              "color": [
+                0.2,
+                0.7,
+                0.4
+              ],
+              "inherited_keys": false,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            },
+            {
+              "stroke": 9,
+              "id": "1.9",
+              "name": "01 音 09 日",
+              "color": [
+                0.2,
+                0.7,
+                0.4
+              ],
+              "inherited_keys": false,
+              "inherited_color": true,
+              "inherited_name": true,
+              "pivot_source": "group_centroid"
+            }
+          ],
+          "independent_layers": true
+        }
+      ]
+    },
+    {
+      "id": "kaisho-cli",
+      "title": "AnimCJK kaisho reps: 海, 語, 明 end-to-end",
+      "status": "pass",
+      "chars": [
+        "海",
+        "語",
+        "明"
+      ],
+      "style": "kaisho",
+      "granularity": "stroke",
+      "checks": [
+        {
+          "name": "letter.py exit 0",
+          "ok": true,
+          "detail": {
+            "stderr": ""
+          }
+        },
+        {
+          "name": "all outputs written",
+          "ok": true,
+          "detail": {
+            "segments.json": true,
+            "sources.json": true,
+            "check.json": true,
+            "Build.jsx": true,
+            "proof-0004.png": true,
+            "proof-0012.png": true
+          }
+        },
+        {
+          "name": "preflight report ok",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "sources.json reports radical groups and summary",
+          "ok": true,
+          "detail": [
+            {
+              "group_count": 2,
+              "grouped_strokes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "ungrouped_strokes": [],
+              "groups": [
+                {
+                  "name": "氵",
+                  "strokes": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "has_keys": true,
+                  "key_count": 2,
+                  "has_color": true,
+                  "has_name": true,
+                  "has_pivot": false
+                },
+                {
+                  "name": "每",
+                  "strokes": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                  ],
+                  "has_keys": true,
+                  "key_count": 2,
+                  "has_color": true,
+                  "has_name": true,
+                  "has_pivot": false
+                }
+              ]
+            },
+            {
+              "group_count": 2,
+              "grouped_strokes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "ungrouped_strokes": [],
+              "groups": [
+                {
+                  "name": "言",
+                  "strokes": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "has_keys": true,
+                  "key_count": 2,
+                  "has_color": true,
+                  "has_name": true,
+                  "has_pivot": false
+                },
+                {
+                  "name": "吾",
+                  "strokes": [
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ],
+                  "has_keys": true,
+                  "key_count": 2,
+                  "has_color": true,
+                  "has_name": true,
+                  "has_pivot": false
+                }
+              ]
+            },
+            {
+              "group_count": 2,
+              "grouped_strokes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "ungrouped_strokes": [],
+              "groups": [
+                {
+                  "name": "日",
+                  "strokes": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "has_keys": true,
+                  "key_count": 2,
+                  "has_color": true,
+                  "has_name": true,
+                  "has_pivot": false
+                },
+                {
+                  "name": "月",
+                  "strokes": [
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "has_keys": true,
+                  "key_count": 2,
+                  "has_color": true,
+                  "has_name": true,
+                  "has_pivot": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "31 independent layers preserved",
+          "ok": true,
+          "detail": {
+            "layers": 31,
+            "visible": 31
+          }
+        },
+        {
+          "name": "check.json radicals report independent layers",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "no radical/absent/cropped review flags",
+          "ok": true,
+          "detail": {}
+        },
+        {
+          "name": "Build.jsx keeps 31 independent layers",
+          "ok": true,
+          "detail": 31
+        },
+        {
+          "name": "海 group names and colors applied",
+          "ok": true,
+          "detail": [
+            "01 海 01 氵",
+            "01 海 03 氵",
+            "01 海 04 每",
+            "01 海 09 每"
+          ]
+        },
+        {
+          "name": "per-stroke override applied in Build.jsx",
+          "ok": true,
+          "detail": {
+            "name": "01 海 02 第二点",
+            "color": [
+              0.1,
+              0.95,
+              0.5
+            ]
+          }
+        },
+        {
+          "name": "group keyframes reach AE layers",
+          "ok": true,
+          "detail": {
+            "1.1 first": [
+              0,
+              0.0,
+              [
+                [
+                  [
+                    85.2891,
+                    148.5938,
+                    -6.6797,
+                    -9.375,
+                    5.1953,
+                    7.5
+                  ],
+                  [
+                    101.2461,
+                    174.8438,
+                    -5.9375,
+                    -9.8438,
+                    2.9688,
+                    5.625
+                  ],
+                  [
+                    120.1719,
+                    177.6562,
+                    -5.5664,
+                    12.6562,
+                    1.8555,
+                    -5.1562
+                  ],
+                  [
+                    121.2852,
+                    153.75,
+                    1.1133,
+                    10.7812,
+                    -1.4844,
+                    -9.375
+                  ],
+                  [
+                    86.4023,
+                    122.3438,
+                    22.2656,
+                    11.25,
+                    -11.1328,
+                    -6.0938
+                  ],
+                  [
+                    74.8984,
+                    128.9062,
+                    -0.3711,
+                    -6.5625,
+                    0.0,
+                    3.75
+                  ]
+                ]
+              ]
+            ],
+            "1.4 first": [
+              2,
+              0.0,
+              [
+                [
+                  [
+                    222.9688,
+                    186.3125,
+                    -2.5977,
+                    3.75,
+                    19.2969,
+                    -30.9375
+                  ],
+                  [
+                    250.4297,
+                    136.1562,
+                    0.3711,
+                    4.6875,
+                    -0.7422,
+                    -8.4375
+                  ],
+                  [
+                    238.9258,
+                    117.875,
+                    4.8242,
+                    4.2188,
+                    -12.9883,
+                    -11.25
+                  ],
+                  [
+                    219.2578,
+                    120.2188,
+                    -4.4531,
+                    -13.5938,
+                    3.3398,
+                    10.3125
+                  ],
+                  [
+                    199.9609,
+                    187.7188,
+                    16.3281,
+                    -34.6875,
+                    -7.793,
+                    15.4688
+                  ],
+                  [
+                    172.1289,
+                    237.4062,
+                    12.9883,
+                    -20.625,
+                    -7.4219,
+                    10.7812
+                  ],
+                  [
+                    177.6953,
+                    244.9062,
+                    -11.1328,
+                    9.375,
+                    12.6172,
+                    -10.3125
+                  ],
+                  [
+                    215.5469,
+                    198.0312,
+                    -16.6992,
+                    26.25,
+                    4.8242,
+                    -7.9688
+                  ]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "name": "語 and 明 group names/colors applied",
+          "ok": true,
+          "detail": [
+            "02 語 01 言",
+            "02 語 08 吾",
+            "03 明 01 日",
+            "03 明 05 月"
+          ]
+        }
+      ],
+      "review": {},
+      "group_count": 6
+    },
+    {
+      "id": "kage-candidate-cli",
+      "title": "KAGE candidate 花 applies radical groups to 7 motion units",
+      "status": "pass",
+      "char": "花",
+      "style": "mincho",
+      "granularity": "candidate",
+      "checks": [
+        {
+          "name": "letter.py exit 0",
+          "ok": true,
+          "detail": {
+            "stderr": ""
+          }
+        },
+        {
+          "name": "candidate group status reported",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "group_status": "candidate",
+            "count": 7
+          }
+        },
+        {
+          "name": "7 independent layers with 2 radical groups",
+          "ok": true,
+          "detail": {
+            "layers": 7,
+            "review": {}
+          }
+        },
+        {
+          "name": "candidate layer names/colors applied",
+          "ok": true,
+          "detail": [
+            "01 花 01 艹",
+            "01 花 04 化"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy-cli",
+      "title": "Legacy KAGE 月 plan supports radical_groups without typography",
+      "status": "pass",
+      "char": "月",
+      "style": "mincho",
+      "granularity": "legacy",
+      "checks": [
+        {
+          "name": "letter.py exit 0",
+          "ok": true,
+          "detail": {
+            "stderr": ""
+          }
+        },
+        {
+          "name": "legacy segments.json reports radical summary",
+          "ok": true,
+          "detail": {
+            "group_count": 2,
+            "grouped_strokes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "ungrouped_strokes": [],
+            "groups": [
+              {
+                "name": "月身",
+                "strokes": [
+                  1,
+                  2
+                ],
+                "has_keys": true,
+                "key_count": 2,
+                "has_color": true,
+                "has_name": true,
+                "has_pivot": false
+              },
+              {
+                "name": "内横",
+                "strokes": [
+                  3,
+                  4
+                ],
+                "has_keys": false,
+                "key_count": 0,
+                "has_color": true,
+                "has_name": true,
+                "has_pivot": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "legacy check.json reports independent layers",
+          "ok": true,
+          "detail": {
+            "layers": 4,
+            "review": {}
+          }
+        },
+        {
+          "name": "legacy layer names/colors/keyframes applied",
+          "ok": true,
+          "detail": {
+            "name": "01 月 01 月身",
+            "frames": [
+              [
+                0,
+                0.0
+              ],
+              [
+                11,
+                100.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "radical_groups validation and preflight error reporting",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "valid definition normalized",
+          "ok": true,
+          "detail": [
+            {
+              "strokes": [
+                1,
+                2,
+                3
+              ],
+              "name": "氵",
+              "color": [
+                0.9,
+                0.2,
+                0.1
+              ],
+              "keys": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  10,
+                  0,
+                  1,
+                  1,
+                  0,
+                  100
+                ]
+              ],
+              "curve": "out",
+              "end": 8,
+              "pivot": [
+                10.0,
+                20.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reject not-array",
+          "ok": true,
+          "detail": {
+            "name": "not-array",
+            "expected_code": "radical_groups",
+            "actual_code": "radical_groups",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject group-not-object",
+          "ok": true,
+          "detail": {
+            "name": "group-not-object",
+            "expected_code": "radical_group",
+            "actual_code": "radical_group",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject unknown-field",
+          "ok": true,
+          "detail": {
+            "name": "unknown-field",
+            "expected_code": "radical_group",
+            "actual_code": "radical_group",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject missing-strokes",
+          "ok": true,
+          "detail": {
+            "name": "missing-strokes",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject empty-strokes",
+          "ok": true,
+          "detail": {
+            "name": "empty-strokes",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject stroke-zero",
+          "ok": true,
+          "detail": {
+            "name": "stroke-zero",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject stroke-out-of-range",
+          "ok": true,
+          "detail": {
+            "name": "stroke-out-of-range",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject stroke-duplicate",
+          "ok": true,
+          "detail": {
+            "name": "stroke-duplicate",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject stroke-string",
+          "ok": true,
+          "detail": {
+            "name": "stroke-string",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject stroke-bool",
+          "ok": true,
+          "detail": {
+            "name": "stroke-bool",
+            "expected_code": "radical_strokes",
+            "actual_code": "radical_strokes",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject overlap",
+          "ok": true,
+          "detail": {
+            "name": "overlap",
+            "expected_code": "radical_overlap",
+            "actual_code": "radical_overlap",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject bad-name",
+          "ok": true,
+          "detail": {
+            "name": "bad-name",
+            "expected_code": "radical_name",
+            "actual_code": "radical_name",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject name-not-string",
+          "ok": true,
+          "detail": {
+            "name": "name-not-string",
+            "expected_code": "radical_name",
+            "actual_code": "radical_name",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject bad-color-length",
+          "ok": true,
+          "detail": {
+            "name": "bad-color-length",
+            "expected_code": "radical_color",
+            "actual_code": "radical_color",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject bad-color-range",
+          "ok": true,
+          "detail": {
+            "name": "bad-color-range",
+            "expected_code": "radical_color",
+            "actual_code": "radical_color",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject bad-color-bool",
+          "ok": true,
+          "detail": {
+            "name": "bad-color-bool",
+            "expected_code": "radical_color",
+            "actual_code": "radical_color",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject empty-keys",
+          "ok": true,
+          "detail": {
+            "name": "empty-keys",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject keys-width",
+          "ok": true,
+          "detail": {
+            "name": "keys-width",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject keys-order",
+          "ok": true,
+          "detail": {
+            "name": "keys-order",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject keys-negative-frame",
+          "ok": true,
+          "detail": {
+            "name": "keys-negative-frame",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject keys-past-frames",
+          "ok": true,
+          "detail": {
+            "name": "keys-past-frames",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject keys-scale",
+          "ok": true,
+          "detail": {
+            "name": "keys-scale",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject keys-opacity",
+          "ok": true,
+          "detail": {
+            "name": "keys-opacity",
+            "expected_code": "radical_keys",
+            "actual_code": "radical_keys",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject bad-curve",
+          "ok": true,
+          "detail": {
+            "name": "bad-curve",
+            "expected_code": "radical_curve",
+            "actual_code": "radical_curve",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject end-before-key",
+          "ok": true,
+          "detail": {
+            "name": "end-before-key",
+            "expected_code": "radical_end",
+            "actual_code": "radical_end",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject end-past-frames",
+          "ok": true,
+          "detail": {
+            "name": "end-past-frames",
+            "expected_code": "radical_end",
+            "actual_code": "radical_end",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject end-float",
+          "ok": true,
+          "detail": {
+            "name": "end-float",
+            "expected_code": "radical_end",
+            "actual_code": "radical_end",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject bad-pivot",
+          "ok": true,
+          "detail": {
+            "name": "bad-pivot",
+            "expected_code": "radical_pivot",
+            "actual_code": "radical_pivot",
+            "ok": true
+          }
+        },
+        {
+          "name": "reject pivot-bool",
+          "ok": true,
+          "detail": {
+            "name": "pivot-bool",
+            "expected_code": "radical_pivot",
+            "actual_code": "radical_pivot",
+            "ok": true
+          }
+        },
+        {
+          "name": "preflight reports out-of-range radical stroke",
+          "ok": true,
+          "detail": {
+            "code": "radical_strokes",
+            "error": "radical_groups[1]: stroke 10 is outside 1..9."
+          }
+        },
+        {
+          "name": "preflight reports overlapping radical groups",
+          "ok": true,
+          "detail": "radical_overlap"
+        },
+        {
+          "name": "glyph_source CLI exits 1 with JSON error report",
+          "ok": true,
+          "detail": {
+            "returncode": 1,
+            "code": "radical_strokes"
+          }
+        },
+        {
+          "name": "letter.py exits 2 before creating output on invalid radical_groups",
+          "ok": true,
+          "detail": {
+            "returncode": 2,
+            "output_exists": false
+          }
+        }
+      ],
+      "rejected_cases": 29
+    }
+  ],
+  "validation": [
+    {
+      "name": "not-array",
+      "expected_code": "radical_groups",
+      "actual_code": "radical_groups",
+      "ok": true
+    },
+    {
+      "name": "group-not-object",
+      "expected_code": "radical_group",
+      "actual_code": "radical_group",
+      "ok": true
+    },
+    {
+      "name": "unknown-field",
+      "expected_code": "radical_group",
+      "actual_code": "radical_group",
+      "ok": true
+    },
+    {
+      "name": "missing-strokes",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "empty-strokes",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "stroke-zero",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "stroke-out-of-range",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "stroke-duplicate",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "stroke-string",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "stroke-bool",
+      "expected_code": "radical_strokes",
+      "actual_code": "radical_strokes",
+      "ok": true
+    },
+    {
+      "name": "overlap",
+      "expected_code": "radical_overlap",
+      "actual_code": "radical_overlap",
+      "ok": true
+    },
+    {
+      "name": "bad-name",
+      "expected_code": "radical_name",
+      "actual_code": "radical_name",
+      "ok": true
+    },
+    {
+      "name": "name-not-string",
+      "expected_code": "radical_name",
+      "actual_code": "radical_name",
+      "ok": true
+    },
+    {
+      "name": "bad-color-length",
+      "expected_code": "radical_color",
+      "actual_code": "radical_color",
+      "ok": true
+    },
+    {
+      "name": "bad-color-range",
+      "expected_code": "radical_color",
+      "actual_code": "radical_color",
+      "ok": true
+    },
+    {
+      "name": "bad-color-bool",
+      "expected_code": "radical_color",
+      "actual_code": "radical_color",
+      "ok": true
+    },
+    {
+      "name": "empty-keys",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "keys-width",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "keys-order",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "keys-negative-frame",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "keys-past-frames",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "keys-scale",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "keys-opacity",
+      "expected_code": "radical_keys",
+      "actual_code": "radical_keys",
+      "ok": true
+    },
+    {
+      "name": "bad-curve",
+      "expected_code": "radical_curve",
+      "actual_code": "radical_curve",
+      "ok": true
+    },
+    {
+      "name": "end-before-key",
+      "expected_code": "radical_end",
+      "actual_code": "radical_end",
+      "ok": true
+    },
+    {
+      "name": "end-past-frames",
+      "expected_code": "radical_end",
+      "actual_code": "radical_end",
+      "ok": true
+    },
+    {
+      "name": "end-float",
+      "expected_code": "radical_end",
+      "actual_code": "radical_end",
+      "ok": true
+    },
+    {
+      "name": "bad-pivot",
+      "expected_code": "radical_pivot",
+      "actual_code": "radical_pivot",
+      "ok": true
+    },
+    {
+      "name": "pivot-bool",
+      "expected_code": "radical_pivot",
+      "actual_code": "radical_pivot",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "ok": true,
+    "cases": 6,
+    "passed_cases": 6,
+    "failed_cases": 0,
+    "validation_checks": 29,
+    "passed_validation": 29,
+    "failed_validation": 0,
+    "representative_characters": [
+      "明",
+      "月",
+      "流",
+      "海",
+      "花",
+      "語",
+      "音"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 from fontTools.svgLib.path import parse_path
 from fontTools.pens.basePen import BasePen
 from faces import finish
+from glyph_source import validate_radical_groups,radical_group_summary
 import skia as sk,numpy as np,json,xml.etree.ElementTree as ET,subprocess,re,argparse,math
 from pathlib import Path
 class Paths(BasePen):
@@ -48,9 +49,11 @@ def load_glyphs(plan,root):
             bundled=ASSETS/'glyphwiki'/dbpath.name
             if bundled.is_file():dbroot=bundled
         if not dbroot.is_file():raise FileNotFoundError('KAGE database not found: '+plan['db'])
-        req=dict(db=read(dbroot),jobs=[dict(g,id=g.get('id','u%04x'%ord(g['char']))) for g in jobs])
+        req=dict(db=read(dbroot),frames=plan.get("frames"),jobs=[dict(g,id=g.get('id','u%04x'%ord(g['char']))) for g in jobs])
         data=iter(json.loads(subprocess.check_output(['node',str(BASE/'kage.cjs')],input=json.dumps(req).encode())))
     for g in plan['glyphs']:
+        if 'elong' in g and (g not in jobs or g.get('replace')):
+            raise ValueError('elong requires KAGE outlines without replace')
         if 'file' in g:
             from fonts import extract
             result.append(extract(g,root));continue
@@ -76,12 +79,12 @@ def geom(g,unit,info):
     for n,ss in enumerate(source,1):
         if not ss or ('curves' not in info and not all(s.strip().lower().endswith('z') for s in ss)): raise ValueError('Open/empty contour')
         p=ss if 'curves' in info else points(union(ss))
-        if not p: raise ValueError('Empty stroke')
+        if not p or not all(np.isfinite(loop).all() for loop in p): raise ValueError('Empty or nonfinite stroke')
         if str(n) in g.get('replace',{}):
             p=points(get(g['replace'][str(n)]))
             if not p:raise ValueError('Empty custom path')
         if ('svg' in g or g.get('animcjk')) and g.get('face') in ('gothic','mincho'):
-            raise ValueError('Use svg, round, bevel, inline or pixel on SVG paths')
+            raise ValueError('For Mincho/Gothic use typography.style with KAGE; use round, bevel, inline or pixel to finish an SVG outline.')
         p=finish(p,g,unit,n)
         polys=[]
         for loop in p:
@@ -110,21 +113,86 @@ def track(cfg,frames):
             key=key+(keys[j+1]-key)*u
         yield int(f),key[1:]
 
-def compile_layers(glyphs,plan):
+def align_contour(reference,poly):
+    # Boolean union can flip winding or shift the first vertex between samples.
+    # Keep AE's correspondence continuous, including the incoming/outgoing handles.
+    def area(p):
+        x,y=p[:,0].T
+        return np.sum(x*np.roll(y,-1)-y*np.roll(x,-1))
+    if area(reference)*area(poly)<0:
+        poly=poly[::-1][:,[0,2,1]]
+    distances=[np.linalg.norm(reference[:,0]-np.roll(poly[:,0],i,axis=0))
+               for i in range(len(poly))]
+    return np.roll(poly,int(np.argmin(distances)),axis=0)
+
+
+def elong_paths(g,unit,info):
+    variants={}
+    for spec in info.get("elong",[]):
+        samples=[]
+        for sample in spec["samples"]:
+            single=dict(g,count=1)
+            polys=geom(single,unit,{"shapes":[sample["paths"]]})[0]
+            if samples and list(map(len,polys))!=list(map(len,samples[0])):
+                raise ValueError(f"{g['char']} elong {spec['seg']}: topology changed")
+            if samples:
+                polys=[align_contour(previous,current) for previous,current in zip(samples[-1],polys)]
+            samples.append(polys)
+        variants[spec["stroke"]]=(spec,samples)
+    return variants
+
+
+def compile_layers(glyphs,plan,radical_report=None):
     layers=[]
     for j,(g,unit,info) in enumerate(glyphs,1):
         paths=geom(g,unit,info)
-        if any(not 1<=int(k)<=len(paths) for k in g.get('strokes',{})):raise ValueError('Unknown stroke')
+        variants=elong_paths(g,unit,info)
+        strokes=g.get('strokes',{})
+        if not isinstance(strokes,dict):raise ValueError('strokes must be an object')
+        if any(not str(k).isdigit() or not 1<=int(k)<=len(paths) for k in strokes):raise ValueError('Unknown stroke')
+        groups=validate_radical_groups(g,len(paths),plan.get('frames'))
+        group_of={};group_pivots={};group_rows=[]
+        for gi,group in enumerate(groups):
+            members=group['strokes']
+            if 'pivot' in group:
+                pivot=np.array(group['pivot'],float);pivot_source='group'
+            else:
+                pivot=np.vstack([np.vstack(paths[n-1])[:,0] for n in members]).mean(0)
+                pivot_source='group_centroid'
+            group_pivots[gi]=pivot
+            group_rows.append(dict(glyph=j,char=g['char'],name=group.get('name',''),
+                                   strokes=list(members),stroke_count=len(paths),
+                                   pivot=[round(float(v),4) for v in pivot],pivot_source=pivot_source,
+                                   has_keys='keys' in group,keyframes=len(group.get('keys',[])),
+                                   curve=group.get('curve','out' if 'keys' in group else None),
+                                   end=group.get('end',plan['frames'] if ('keys' in group or 'end' in group) else None),
+                                   color=group.get('color'),layers=[]))
+            for n in members:group_of[n]=gi
         for n,polys in enumerate(paths,1):
-            cfg=g.get('strokes',{}).get(str(n),{})
-            pivot=np.array(cfg.get('pivot',np.vstack(polys)[:,0].mean(0)),float)
+            own=strokes.get(str(n),{})
+            if not isinstance(own,dict):raise ValueError('Stroke config must be an object')
+            cfg={}
+            if n in group_of:
+                group=groups[group_of[n]]
+                for key in ('keys','curve','end','color','name'):
+                    if key in group:cfg[key]=group[key]
+                cfg['pivot']=[float(v) for v in group_pivots[group_of[n]]]
+            for key,value in own.items():cfg[key]=value
+            if 'pivot' in cfg:
+                pivot=np.array(cfg['pivot'],float)
+            else:
+                pivot=np.vstack(polys)[:,0].mean(0)
             frames=[]
             for f,(x,y,sx,sy,deg,opacity) in track(cfg,plan['frames']):
                 if min(sx,sy)<=0 or not 0<=opacity<=100:raise ValueError('Use positive scales, 0..100 opacity')
                 c,s=math.cos(math.radians(deg)),math.sin(math.radians(deg))
                 transform=np.array([[sx*c,sx*s],[-sy*s,sy*c]])
                 curves=[]
-                for poly in polys:
+                current=polys
+                if n in variants:
+                    spec,samples=variants[n]
+                    current=samples[max(0,min(f,spec["f1"])-spec["f0"])]
+                for poly in current:
                     a=poly.copy()
                     a[:,0]-=pivot
                     a=a@transform
@@ -132,8 +200,25 @@ def compile_layers(glyphs,plan):
                     curves.append(a.round(4).reshape(-1,6).tolist())
                 if not np.isfinite([*pivot,x,y,opacity]).all():raise ValueError('Nonfinite path')
                 frames.append([f,round(float(opacity),3),curves])
-            name='%02d %s %02d %s'%(j,g['char'],n,cfg.get('name',''))
-            layers.append(dict(id='%d.%d'%(j,n),name=name.strip(),color=cfg.get('color',g.get('color',[.99,.976,.93])),frames=frames))
+            layer_name='%02d %s %02d %s'%(j,g['char'],n,cfg.get('name',''))
+            color=cfg.get('color',g.get('color',[.99,.976,.93]))
+            layers.append(dict(id='%d.%d'%(j,n),name=layer_name.strip(),color=color,frames=frames))
+            if n in group_of:
+                gi=group_of[n]
+                group_rows[gi]['layers'].append(dict(
+                    stroke=n,id='%d.%d'%(j,n),name=layers[-1]['name'],color=list(color),
+                    inherited_keys='keys' not in own and 'keys' in groups[gi],
+                    inherited_color='color' not in own and 'color' in groups[gi],
+                    inherited_name='name' not in own and 'name' in groups[gi],
+                    pivot_source='stroke' if 'pivot' in own else ('group' if 'pivot' in groups[gi] else 'group_centroid')))
+            if n in variants:
+                layers[-1]["elong_gap"]=variants[n][0]["gap"]
+        if radical_report is not None:
+            for row in group_rows:
+                ids=[entry['id'] for entry in row['layers']]
+                row['independent_layers']=(len(ids)==len(row['strokes'])
+                                           and len(set(ids))==len(ids))
+            radical_report.extend(group_rows)
     return layers
 
 def trace(curve):
@@ -141,7 +226,7 @@ def trace(curve):
     b=np.roll(a,-1,axis=0)
     return a[:,0],a[:,0]+a[:,2],b[:,0]+b[:,1],b[:,0]
 
-def proof(layers,plan,out):
+def proof(layers,plan,out,radicals=None):
     import shapely as sh
     from shapely.strtree import STRtree
     from collections import defaultdict
@@ -180,7 +265,21 @@ def proof(layers,plan,out):
             if f in ims:
                 color=sk.Color4f(*layer['color'],a/100)
                 ims[f].getCanvas().drawPath(path,sk.Paint(Color4f=color,AntiAlias=True))
+    gaps={layer["id"]:layer["elong_gap"] for layer in layers if "elong_gap" in layer}
+    clearances={}
     for f,cur in enumerate(shapes):
+        for tip,gap in gaps.items():
+            if tip not in cur:
+                continue
+            for other,shape in cur.items():
+                if tip.split('.')[0]==other.split('.')[0]:
+                    continue
+                distance=cur[tip].distance(shape)
+                if distance==0 or distance<gap:
+                    key=f"elong {tip} near {other}"
+                    problems[key].append(f)
+                    if key not in clearances or distance<clearances[key]["distance_px"]:
+                        clearances[key]=dict(frame=f,distance_px=distance,threshold_px=gap)
         ids=list(cur);geo=list(cur.values())
         if not ids:continue
         pairs=STRtree(geo).query(geo,predicate='intersects').T
@@ -215,10 +314,42 @@ def proof(layers,plan,out):
     report={'layers':len(layers),'settle':settle,'visible_at_settle':list(shapes[settle]),
             'contacts_at_settle':[list(pair) for pair,fs in contacts.items() if settle in fs],
             'review':{k:sorted(set(v)) for k,v in problems.items()}}
+    if gaps:
+        report["elong_clearance"]=clearances
+    if radicals:
+        layer_ids={l['id'] for l in layers};per_glyph={}
+        for l in layers:
+            gi=int(l['id'].split('.')[0]);per_glyph[gi]=per_glyph.get(gi,0)+1
+        radical_problems={}
+        for index,row in enumerate(radicals,1):
+            ids=[entry['id'] for entry in row.get('layers',[])]
+            ok=(row.get('independent_layers')
+                and len(ids)==len(row.get('strokes',[]))
+                and len(set(ids))==len(ids)
+                and all(lid in layer_ids for lid in ids)
+                and per_glyph.get(row['glyph'])==row.get('stroke_count'))
+            if not ok:
+                key='radical '+str(row['glyph'])+' '+row.get('name','#'+str(index))
+                radical_problems[key]=[]
+                report['review'][key]=[settle]
+        report['radicals']={'independent_layers':not radical_problems,'groups':radicals,
+                            'problems':radical_problems}
     for l in layers:
         if l['id'] not in shapes[settle]:report['review']['absent '+l['id']]=[settle]
     (out/'check.json').write_text(json.dumps(report,ensure_ascii=False,indent=1),encoding='utf8')
     print(len(layers),'layers;',len(report['review']),'flags. Inspect check.json and proof images.')
+
+def compact_ae_layers(layers):
+    for layer in layers:
+        frames=layer['frames']
+        shapes=frames[0][2]
+        if all(frame[2]==shapes for frame in frames):
+            layer['static_paths']=shapes
+            frames=[frame[:2] for frame in frames]
+        # Keep both boundary keys of every hold.
+        layer['frames']=[row for i,row in enumerate(frames)
+                         if i==0 or i==len(frames)-1 or not frames[i-1][1:]==row[1:]==frames[i+1][1:]]
+
 
 def main():
     parser=argparse.ArgumentParser(description='Build editable multi-contour strokes and flag contacts.')
@@ -227,16 +358,29 @@ def main():
     parser.add_argument('--segments',action='store_true')
     args=parser.parse_args()
     plan=read(args.plan)
-    gs=load_glyphs(plan,args.plan.parent)
+    if "typography" in plan:
+        from glyph_source import preflight
+        report,gs=preflight(plan,args.plan.parent,validate=geom)
+        if not report["ok"]:
+            parser.exit(2,json.dumps(report,ensure_ascii=True,indent=2)+"\n")
+    else:
+        report=None
+        gs=load_glyphs(plan,args.plan.parent)
+    for g,unit,info in gs:
+        if 'radical_groups' in g and 'radical_summary' not in info:
+            count=len(info.get('curves',info.get('shapes')) or [])
+            groups=validate_radical_groups(g,count,plan.get('frames'))
+            info['radical_groups']=groups
+            info['radical_summary']=radical_group_summary(groups,count) if groups else None
     args.out.mkdir(parents=True,exist_ok=False)
     (args.out/'segments.json').write_text(json.dumps([g[2] for g in gs],ensure_ascii=False,indent=1),encoding='utf8')
+    if report is not None:
+        (args.out/'sources.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     if args.segments:return
-    layers=compile_layers(gs,plan)
-    proof(layers,plan,args.out)
-    # Drop duplicate holds but key both ends of each hold.
-    for layer in layers:
-        fs=layer['frames']
-        layer['frames']=[v for i,v in enumerate(fs) if i==0 or i==len(fs)-1 or not fs[i-1][1:]==v[1:]==fs[i+1][1:]]
+    radicals=[]
+    layers=compile_layers(gs,plan,radical_report=radicals)
+    proof(layers,plan,args.out,radicals=radicals)
+    compact_ae_layers(layers)
     info={k:plan[k] for k in ['size','fps','frames','settle']}
     info['background']=plan.get('background',[17/255,24/255,41/255])
     info['layers']=layers

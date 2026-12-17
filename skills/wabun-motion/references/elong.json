@@ -1,0 +1,51 @@
+{
+  "size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 25,
+  "settle": 20,
+  "proof": [
+    4,
+    10,
+    15
+  ],
+  "typography": {
+    "style": "mincho",
+    "locale": "ja",
+    "granularity": "stroke"
+  },
+  "glyphs": [
+    {
+      "char": "音",
+      "box": [
+        60,
+        80,
+        350,
+        370
+      ],
+      "count": 9,
+      "elong": [
+        {
+          "seg": 5,
+          "side": "right",
+          "target_x": 272,
+          "f0": 4,
+          "f1": 15,
+          "gap": 12
+        }
+      ]
+    },
+    {
+      "char": "音",
+      "box": [
+        560,
+        80,
+        350,
+        370
+      ],
+      "count": 9
+    }
+  ]
+}
