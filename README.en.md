@@ -19,6 +19,8 @@ The demo uses AI-generated sound effects. The PDF shows the design and examples,
 
 **Type choices across a song.** Give the main lyrics a recognizable style. Vary spacing, composition and timing from line to line. Use other typefaces when they help distinguish singers, clarify small annotations or mark a dramatic turn. There is no fixed limit on the number of typefaces. Keep the lettering consistent within a word even when another source makes one character easier to animate.
 
+**Specify your typeface and level of motion upfront.** If you leave the typeface unspecified, an agent will often default to **Kaisho** (AnimCJK), since it has the broadest built-in stroke coverage. Before starting, tell the agent the **font or style** you want (such as offline Mincho, Gothic, Kaisho, or a specific local font) and the **degree of deformation and visual style** you expect (from restrained stroke-by-stroke entrances and selective horizontal stretching or radical splits, to bolder deconstruction, slant, pixel, or double-outline treatments).
+
 ## Four examples from the demo
 
 | Example | What to look for |
