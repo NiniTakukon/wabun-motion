@@ -1,6 +1,6 @@
 ---
 name: wabun-motion
-description: 和文モーション（wabun-motion）：为日文歌词 MV、PV、动态艺术字幕和单字标题设计或评审动态排版，也支持中文字体字形实验与本地字体笔画处理。适用于 AnimCJK 日文全库逐笔拼合、任意本地字体的结构分解与笔画迁移、明朝体长横与衬线变形、黑体、圆体、斜切体、像素字、双线空心字、楷书风格、假名嵌排、歌词卡点与接缝检查，可离线调用内置 AnimCJK 完整日文字库并输出 After Effects 可编辑形状图层、透明字层或代码渲染。普通听写、翻译、静态字幕转码不需要此技能。
+description: 和文モーション（wabun-motion）：为日文歌词 MV、PV、动态艺术字幕和单字标题设计或评审动态排版，也支持中文字体字形实验与本地字体笔画处理。适用于离线日文 KAGE 明朝/黑体字库（含已核笔顺索引）与 AnimCJK 楷书全库的一键切风和逐笔拼合、任意本地字体的结构分解与笔画迁移、明朝体长横与衬线变形、黑体、圆体、斜切体、像素字、双线空心字、假名嵌排、歌词卡点与接缝检查，支持单句与整曲可编辑管线（song.py），输出 After Effects 可编辑形状图层、透明字层或代码渲染。普通听写、翻译、静态字幕转码不需要此技能。
 license: GPL-3.0-only
 metadata:
   display_name: "和文モーション"
@@ -16,7 +16,7 @@ metadata:
 ## 跨 Agent 与环境约定
 
 - 本技能遵循开放 Agent Skills（`SKILL.md`）目录结构：所有 `references/`、`scripts/` 与 `assets/` 路径均相对于当前 `SKILL.md` 所在目录（下文记作 `$S`），不绑定任何特定 Agent 路径，也不强制依赖 MCP 插件。
-- 环境要求：纯设计分析与评审无需额外工具。可选脚本管线需 Python 3.10+（numpy、fontTools、skia-python、shapely>=2、scipy、Pillow），KAGE 分支需 Node 18+（已内置 @kurgm/kage-engine 0.7.0 及其源码包、AnimCJK 日文全库与 4 款 OFL 字体），成片可选 After Effects 与 ffmpeg。纯查字与验表只依赖 Python 标准库。
+- 环境要求：纯设计分析与评审无需额外工具。可选脚本管线需 Python 3.10+（numpy、fontTools、skia-python、shapely>=2、scipy、Pillow），KAGE 分支需 Node 18+（已内置 @kurgm/kage-engine 0.7.0 及其源码包、日文 KAGE 离线字库索引 `assets/glyphwiki/ja-index.json`、AnimCJK 日文全库与 4 款 OFL 字体），成片可选 After Effects 与 ffmpeg。纯查字与验表只依赖 Python 标准库。
 - 无终端或未装依赖时，仍可直接完成参考拆解、文字分镜、笔画规划与参数/JSX 草案；执行脚本前可先在项目工作目录运行 `python -B "$S/scripts/doctor.py"` 核对本机 Python/Node 依赖与内置离线资产状态。
 
 ## 整曲先定用字风格
@@ -29,7 +29,7 @@ metadata:
 
 ## 先选风格，再调用离线字库
 
-先选定画面的轮廓、地区以及动效需要的粒度。只说做日文 MV 时，结合代表句和批准稿试排。需要明朝或黑体时，优先用日文 KAGE 的同风格字源。明确选用楷书时可直接调用 AnimCJK。指定字体时先保留该字体的轮廓，逐笔任务再核对映射与中线。
+先选定画面的轮廓、地区以及动效需要的粒度。同一份计划只需切换 `typography.style`（`mincho` / `gothic` / `kaisho` / `font`）即可在离线明朝、黑体、楷书与本地字体之间直接换风，不必重写字形数据。只说做日文 MV 时，结合代表句和批准稿试排。需要明朝或黑体时，优先用内置日文 KAGE 索引的同风格字源；明确选用楷书时调用 AnimCJK；指定字体时保留该字体轮廓，逐笔任务再核对映射与中线。
 
 用 [明朝](references/ja-mincho.json) 和 [黑体](references/ja-gothic.json) 的「真実」先跑一次。运行 python -B "$S/scripts/glyph_source.py" PLAN.json 预检逐字字源和粒度，再用 letter.py 编译。[计划字段和缺字处理](references/typography.md) 有完整说明。经核对的分组才能用于 stroke 模式。试排可以使用 whole 或 candidate，并在汇报时说明粒度。
 
@@ -39,7 +39,7 @@ metadata:
 - 拆字或做长衬线时读 [字形与笔画](references/strokes.md)。先确定语言字形和笔画归属。横折、竖撇、横钩等连笔尽量作为一个可控制单元。用户要求按笔画时，禁止用矩形分割整字、从字形外框猜笔画数或仅用蒙版模拟独立笔画。
 - 需要搭配字体、比较造型或处理缺字时读[字体搭配与动效](references/faces.md)。选定字形来源后，再配合笔宽、倾斜、轮廓处理和每笔关键帧。
 - 手头有现成 TTF/OTF/TTC 字体，想保留原字形做结构拆解或逐笔动画时读 [本地字体与笔画迁移](references/fonts.md)。结构分解可以自动完成；把连通墨迹还原成真实笔画需要每个字体、每个字验证过的笔画对应表，不能把结构块直接称为笔画。
-- 制作 AE 工程、提取矢量或跑检测时读 [工具与 AE](references/tools.md)。内置 KAGE Engine、AnimCJK 完整日文字库（7,368 条汉字与部件、187 条假名）、旧实验 SVG 样例和四款 OFL 字体在 `assets/`。计划里给字形写 `animcjk: true`，或在 `svg` 写 `animcjk`，脚本就会按 char 懒加载完整轮廓和中线，不需要另找 SVG 或联网。工具在本技能的 `scripts/` 目录。内附「月光」完整试排参数和小型字库样例，可离线复用其结构。不要把样例字形、色彩、节拍或风格强加给其它歌曲。
+- 制作 AE 工程、提取矢量或跑检测时读 [工具与 AE](references/tools.md)。内置 KAGE Engine、日文 KAGE 离线字库索引（`assets/glyphwiki/ja-index.json`，支持明朝/黑体整字与已核逐笔）、AnimCJK 完整日文字库（7,368 条汉字与部件、187 条假名）、旧实验 SVG 样例和四款 OFL 字体在 `assets/`。计划里给字形写 `animcjk: true`，或在 `svg` 写 `animcjk`，脚本就会按 char 懒加载完整轮廓和中线，不需要另找 SVG 或联网。工具在本技能的 `scripts/` 目录。内附「月光」完整试排参数和小型字库样例，可离线复用其结构。不要把样例字形、色彩、节拍或风格强加给其它歌曲。
 - 调试优先做小范围验证，验证后继续用户要求的规模。要整曲就覆盖所有歌词和衔接，逐句设计。若已有合成器或 AE 工程，先确定图层前后关系和可编辑环节，再选择替换方式。
 
 ## 出片前
